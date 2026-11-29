@@ -1,51 +1,73 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿
+using System;
+
 class Program
 {
-    class Mdop
+    class Kramer
     {
-        public double A = 1, B = 0, C = 0, D = -2;
         public void Calculation()
         {
-            double a = 0, b = 2, x0;
+            Console.WriteLine("Введите коэффициенты для системы уравнений:");
+            Console.Write("Введите a1: ");
+            double a1 = Convert.ToDouble(Console.ReadLine());
 
-            double x1 = A * a * a * a + B * a * a + C * a + D;
-            double x2 = A * b * b * b + B * b * b + C * b + D;
+            Console.Write("Введите b1: ");
+            double b1 = Convert.ToDouble(Console.ReadLine());
 
-            if (x1 * x2 > 0)
+            Console.Write("Введите c1: ");
+            double c1 = Convert.ToDouble(Console.ReadLine());
+
+            Console.Write("Введите a2: ");
+            double a2 = Convert.ToDouble(Console.ReadLine());
+
+            Console.Write("Введите b2: ");
+            double b2 = Convert.ToDouble(Console.ReadLine());
+
+            Console.Write("Введите c2: ");
+            double c2 = Convert.ToDouble(Console.ReadLine());
+
+            double D = a1 * b2 - a2 * b1;
+            double Dx = c1 * b2 - c2 * b1;
+            double Dy = a1 * c2 - a2 * c1;
+
+            Console.WriteLine();
+
+            // Проверка главного определителя
+            if (D == 0)
             {
-                Console.WriteLine("Нет корней");
-                return;
-            }
-            while(b - a >= 0.001)
-            {
-                x0 = (a + b) / 2;
-                double x3 = A * x0 * x0 * x0 + B * x0 * x0 + C * x0 + D;
-                
-                if(x3 == 0)
+                if (Dx == 0 && Dy == 0)
                 {
-                    Console.WriteLine($"Корень уравнения: x = {x3:F3}");
-                    return;
-                }
-                if(x1 * x3 < 0)
-                {
-                    b = x0;
-                    x2 = x3;
+                Console.WriteLine("Система имеет бесконечно много решений.");
                 }
                 else
                 {
-                    a = x0;
-                    x1 = x3;
+                    Console.WriteLine("Система не имеет решений.");
                 }
+                return;
             }
-            x0 = (a + b)/2;
-            Console.WriteLine($"Корень уравнения: x = {x0:F3}");
+
+            double x = Dx / D;
+            double y = Dy / D;
+
+            Console.WriteLine("Результат:");
+            Console.WriteLine($"D = {D:F3}");
+            Console.WriteLine($"Dx = {Dx:F3}");
+            Console.WriteLine($"Dy = {Dy:F3}");
+            Console.WriteLine($"x = {x:F3}");
+            Console.WriteLine($"y = {y:F3}");
+            Console.WriteLine();
         }
     }
+
     static void Main()
     {
-        Mdop equation = new Mdop();
+        Kramer equation = new Kramer();
         equation.Calculation();
+
+        Kramer equation1 = new Kramer();
+        equation1.Calculation();
+
+        Kramer equation2 = new Kramer();
+        equation2.Calculation();
     }
 }

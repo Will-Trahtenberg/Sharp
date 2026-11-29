@@ -12,3 +12,4 @@
 /Users/lenar/Desktop/sharp/Sharp/obj/Debug/net9.0/Sharp.pdb
 /Users/lenar/Desktop/sharp/Sharp/obj/Debug/net9.0/Sharp.genruntimeconfig.cache
 /Users/lenar/Desktop/sharp/Sharp/obj/Debug/net9.0/ref/Sharp.dll
+/Users/lenar/Desktop/sharp/Sharp/obj/Debug/net9.0/Sharp.sourcelink.json
