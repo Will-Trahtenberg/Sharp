@@ -1,0 +1,208 @@
+4 задание 
+
+using System;
+using System.Linq;
+
+class List
+{
+    class Node
+    {
+        public string Data;
+        public Node Next;
+        public Node(string d) { Data = d; }
+    }
+
+    Node head;
+    int count;
+
+    public void AddEnd(string v)   { Insert(count + 1, v); }
+    public void AddStart(string v) { Insert(1, v); }
+
+    public bool Insert(int pos, string v)
+    {
+        if (pos < 1 || pos > count + 1) return false;
+        var node = new Node(v);
+        if (pos == 1) { node.Next = head; head = node; }
+        else
+        {
+            var cur = head;
+            for (int i = 1; i < pos - 1; i++) cur = cur.Next;
+            node.Next = cur.Next;
+            cur.Next = node;
+        }
+        count++;
+        return true;
+    }
+
+    public bool RemoveAt(int pos)
+    {
+        if (pos < 1 || pos > count) return false;
+        if (pos == 1) head = head.Next;
+        else
+        {
+            var cur = head;
+            for (int i = 1; i < pos - 1; i++) cur = cur.Next;
+            cur.Next = cur.Next.Next;
+        }
+        count--;
+        return true;
+    }
+
+    public bool RemoveValue(string v)
+    {
+        int i = IndexOf(v);
+        return i > 0 && RemoveAt(i);
+    }
+
+    public int IndexOf(string v)
+    {
+        var cur = head;
+        for (int i = 1; cur != null; cur = cur.Next, i++)
+            if (cur.Data == v) return i;
+        return -1;
+    }
+
+    public void Clear() { head = null; count = 0; }
+
+    public void Print()
+    {
+        if (head == null) { Console.WriteLine("Список пуст."); return; }
+        var cur = head;
+        for (int i = 1; cur != null; cur = cur.Next, i++)
+            Console.WriteLine($"{i}. {cur.Data}");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine();
+        Console.WriteLine();
+        var list = new List();
+        foreach (var w in new[] { "один", "два", "три", "четыре", "пять" })
+            list.AddEnd(w);
+
+        list.Print();
+
+        while (true)
+        {
+            Console.WriteLine("\n1-в конец 2-в начало 3-в позицию 4-удалить по значению " +
+                              "5-удалить по номеру 6-очистить 7-поиск 8-вывод 0-выход");
+            Console.Write("Выбор: ");
+            var c = Console.ReadLine();
+
+            switch (c)
+            {
+                case "1": Console.Write("Слово: "); list.AddEnd(Console.ReadLine()); break;
+                case "2": Console.Write("Слово: "); list.AddStart(Console.ReadLine()); break;
+
+                case "3":
+                    Console.Write("Позиция: ");
+                    int p = int.Parse(Console.ReadLine());
+                    Console.Write("Слово: ");
+                    Console.WriteLine(list.Insert(p, Console.ReadLine()) ? "OK" : "Неверная позиция");
+                    break;
+
+                case "4":
+                    Console.Write("Слово: ");
+                    Console.WriteLine(list.RemoveValue(Console.ReadLine()) ? "Удалено" : "Не найдено");
+                    break;
+
+                case "5":
+                    Console.Write("Номер: ");
+                    Console.WriteLine(list.RemoveAt(int.Parse(Console.ReadLine())) ? "Удалено" : "Неверный номер");
+                    break;
+
+                case "6": list.Clear(); Console.WriteLine("Очищено"); break;
+
+                case "7":
+                    Console.Write("Слово: ");
+                    int i = list.IndexOf(Console.ReadLine());
+                    Console.WriteLine(i > 0 ? $"Номер: {i}" : "Не найдено");
+                    break;
+
+                case "8": list.Print(); break;
+                case "0": return;
+                default: Console.WriteLine("?"); break;
+            }
+        }
+    }
+}
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+пятое задание
+
+using System;
+using System.Collections.Generic;
+
+class Node<T> {
+    public T Data;
+    public Node<T> Prev, Next;
+    public Node(T d) { Data = d; }
+}
+
+class DoublyLinkedList<T> {
+    Node<T> head, tail;
+    public void AddLast(T v) {
+        var n = new Node<T>(v);
+        if (head == null) { head = tail = n; return; }
+        tail.Next = n; n.Prev = tail; tail = n;
+    }
+    public void AddFirst(T v) {
+        var n = new Node<T>(v);
+        if (head == null) { head = tail = n; return; }
+        n.Next = head; head.Prev = n; head = n;
+    }
+    public bool RemoveFirst() {
+        if (head == null) return false;
+        if (head == tail) { head = tail = null; return true; }
+        head = head.Next; head.Prev = null; return true;
+    }
+    public bool RemoveLast() {
+        if (tail == null) return false;
+        if (head == tail) { head = tail = null; return true; }
+        tail = tail.Prev; tail.Next = null; return true;
+    }
+    public bool RemoveByValue(T v) {
+        var cur = head;
+        while (cur != null) {
+            if (EqualityComparer<T>.Default.Equals(cur.Data, v)) {
+                if (cur.Prev != null) cur.Prev.Next = cur.Next; else head = cur.Next;
+                if (cur.Next != null) cur.Next.Prev = cur.Prev; else tail = cur.Prev;
+                return true;
+            }
+            cur = cur.Next;
+        }
+        return false;
+    }
+    public void Clear() { head = tail = null; }
+    public int FindIndex(T v) {
+        int i = 0;
+        for (var cur = head; cur != null; cur = cur.Next, i++)
+            if (EqualityComparer<T>.Default.Equals(cur.Data, v)) return i;
+        return -1;
+    }
+    public List<T> ToListForward() {
+        var r = new List<T>();
+        for (var cur = head; cur != null; cur = cur.Next) r.Add(cur.Data);
+        return r;
+    }
+    public List<T> ToListBackward() {
+        var r = new List<T>();
+        for (var cur = tail; cur != null; cur = cur.Prev) r.Add(cur.Data);
+        return r;
+    }
+}
+
+class Program {
+    static void Main() {
+        var list = new DoublyLinkedList<char>();
+        while (true) {
+            var c = Console.ReadKey().KeyChar;
+            if (c == '.') break;
+            if (c == '#') { list.RemoveLast(); continue; }
+            if (char.IsLetter(c)) list.AddLast(c);
+        }
+        Console.WriteLine(string.Join("", list.ToListForward()));
+    }
+}

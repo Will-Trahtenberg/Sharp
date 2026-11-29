@@ -1,0 +1,148 @@
+using System;
+namespace Program
+{
+    class TPoint
+    {
+        protected double x;
+        protected double y;
+        public TPoint(double x_, double y_)
+        {
+            x = x_;
+            y = y_;
+        }
+        public double X
+        {
+            get { return x; }
+            set { x = value; }
+        }
+        public double Y
+        {
+            get { return y; }
+            set { y = value; }
+        }
+        public virtual double Area()
+        {
+            return 0;
+        }
+        public virtual void Show()
+        {
+            Console.WriteLine($"Точка: координаты ({x}; {y})");
+            Console.WriteLine($"Площадь S =  {Area()}");
+        }
+        public virtual void Move(double dx, double dy)
+        {
+            x += dx;
+            y += dy;
+        }
+    }
+    class TRectangle : TPoint
+    {
+        private double length;
+        private double height;
+        public TRectangle(double x, double y, double length_, double height_)
+            : base(x, y)
+        {
+            length = length_;
+            height = height_;
+        }
+        public double Length
+        {
+            get { return length; }
+            set { length = value; }
+        }
+        public double Height
+        {
+            get { return height; }
+            set { height = value; }
+        }
+        public override double Area()
+        {
+            return length * height;
+        }
+        public override void Show()
+        {
+            Console.WriteLine($"Прямоугольник: левая верхняя вершина ({x}; {y}), длина d = {length}, высота h = {height}");
+            Console.WriteLine($"Площадь S =  {Area()}");
+        }
+        public override void Move(double dx, double dy)
+        {
+            base.Move(dx, dy);
+            Console.WriteLine($"Прямоугольник смещен на ({dx}; {dy}).");
+        }
+    }
+    //усложнение
+    class TTriangle : TPoint
+    {
+        private double baseSide;
+        private double height;
+        public TTriangle(double x, double y, double baseSide, double height)
+            : base(x, y)
+        {
+            this.baseSide = baseSide;
+            this.height = height;
+        }
+        public double BaseSide
+        {
+            get { return baseSide; }
+            set { baseSide = value; }
+        }
+        public double Height
+        {
+            get { return height; }
+            set { height = value; }
+        }
+        public override double Area()
+        {
+            return 0.5 * baseSide * height;
+        }
+        public override void Show()
+        {
+            Console.WriteLine($"Треугольник: вершина ({x}; {y}), основание b = {baseSide}, высота h = {height}");
+            Console.WriteLine($"Площадь S = {Area()}");
+        }
+        public override void Move(double dx, double dy)
+        {
+            base.Move(dx, dy);
+            Console.WriteLine($"Треугольник смещен на ({dx}; {dy}).");
+        }
+    }
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine();
+            Console.WriteLine("-------Лабораторная работа №2-------");
+            Console.WriteLine("Выполнил Шамсияров Ленар, гр. 851-82");
+            Console.WriteLine();
+            Console.WriteLine("    Экземпляр класса TPoint    ");
+            TPoint point = new TPoint(3, 5);
+            point.Show();
+            Console.WriteLine("\nСмещение точки на (2; -1):");
+            point.Move(2, -1);
+            point.Show();
+
+            Console.WriteLine();
+
+            Console.WriteLine("    Экземпляр класса TRectangle    ");
+            TRectangle rect = new TRectangle(1, 2, 6, 4);
+            rect.Show();
+
+            Console.WriteLine("\nСмещение прямоугольника на (3; 3):");
+            rect.Move(3, 3);
+            rect.Show();
+
+            Console.WriteLine();
+
+            Console.WriteLine("усложнение Экземпляр класса TTriangle    ");
+            TTriangle triangle = new TTriangle(0, 0, 8, 5);
+            triangle.Show();
+
+            Console.WriteLine("\nСмещение треугольника на (-2; 4):");
+            triangle.Move(-2, 4);
+            triangle.Show();
+
+            Console.WriteLine("\nНажмите любую клавишу для выхода...");
+            Console.ReadKey();
+        }
+    }
+}

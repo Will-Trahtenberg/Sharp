@@ -1,0 +1,157 @@
+////////////////// 
+7 задание 1
+using System.Diagnostics;
+using System.Reflection.Metadata.Ecma335;
+
+class Program
+{
+    static void Main(string[] args)
+    {
+        Stack<int> stack = new Stack<int>();
+
+        string fileText = File.ReadAllText("/Users/lenar/Desktop/sharp/Sharp/file.txt");
+        string[] elements = fileText.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+
+        foreach (string element in elements)
+        {
+            if (int.TryParse(element, out int number))
+            {
+                stack.Push(number);
+            }
+            else
+            {
+                int b = stack.Pop();
+                int a = stack.Pop();
+
+                switch (element)
+                {
+                    case "+":
+                        stack.Push(a + b);
+                        break;
+                    case "-":
+                        stack.Push(a - b);
+                        break;
+                    case "*":
+                        stack.Push(a * b);
+                        break;
+                    case "/":
+                        stack.Push(a / b);
+                        break;
+                    default:
+                        Console.WriteLine($"Unknown operation: {element}");
+                        break;
+                }
+            }
+        }
+        Console.WriteLine(stack.Pop());
+    }
+}
+
+///////////////////////
+7 задание 2
+
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    class Deque
+    {
+        private Stack<int> frontStack;
+        private Stack<int> backStack;
+
+        public Deque()
+        {
+            frontStack = new Stack<int>();
+            backStack = new Stack<int>();
+        }
+
+        public bool IsEmpty()
+        {
+            return frontStack.Count == 0 && backStack.Count == 0;
+        }
+
+        public void Clear()
+        {
+            frontStack.Clear();
+            backStack.Clear();
+        }
+
+        public void AddFront(int value)
+        {
+            frontStack.Push(value);
+        }
+
+        public void AddBack(int value)
+        {
+            backStack.Push(value);
+        }
+
+        public int PeekFront()
+        {
+            if (IsEmpty())
+                throw new InvalidOperationException("Дек пуст");
+            if (frontStack.Count == 0)
+                MoveAll(backStack, frontStack);
+            return frontStack.Peek();
+        }
+
+        public int PeekBack()
+        {
+            if (IsEmpty())
+                throw new InvalidOperationException("Дек пуст");
+            if (backStack.Count == 0)
+                MoveAll(frontStack, backStack);
+            return backStack.Peek();
+        }
+
+        public int RemoveFront()
+        {
+            if (IsEmpty())
+                throw new InvalidOperationException("Дек пуст");
+            if (frontStack.Count == 0)
+                MoveAll(backStack, frontStack);
+            return frontStack.Pop();
+        }
+
+        public int RemoveBack()
+        {
+            if (IsEmpty())
+                throw new InvalidOperationException("Дек пуст");
+            if (backStack.Count == 0)
+                MoveAll(frontStack, backStack);
+            return backStack.Pop();
+        }
+
+        private void MoveAll(Stack<int> source, Stack<int> target)
+        {
+            while (source.Count > 0)
+                target.Push(source.Pop());
+        }
+    }
+
+    static void Main(string[] args)
+    {
+        Deque deque = new Deque();
+
+        deque.AddBack(2);
+        deque.AddBack(3);
+        deque.AddFront(1);
+        deque.AddFront(0);
+
+        Console.WriteLine($"Начало дека: {deque.PeekFront()}");
+        Console.WriteLine($"Конец дека: {deque.PeekBack()}");
+        Console.WriteLine();
+        Console.WriteLine($"Извлечение с начала: {deque.RemoveFront()}");
+        Console.WriteLine($"Извлечение с конца: {deque.RemoveBack()}");
+        Console.WriteLine();
+        Console.WriteLine($"Новый просмотр начала: {deque.PeekFront()}");
+        Console.WriteLine($"Новый просмотр конца: {deque.PeekBack()}");
+        Console.WriteLine();
+        Console.WriteLine($"Дек пуст: {deque.IsEmpty()}");
+        Console.WriteLine();
+        deque.Clear();
+        Console.WriteLine($"Дек пуст после очистки: {deque.IsEmpty()}");
+        Console.WriteLine();
+    }
+}

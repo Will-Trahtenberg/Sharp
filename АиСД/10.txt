@@ -1,0 +1,163 @@
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static int[,] graph =
+    {
+        { 0, 1, 1, 0, 0 },
+        { 1, 0, 0, 1, 0 },
+        { 1, 0, 0, 0, 1 },
+        { 0, 1, 0, 0, 0 },
+        { 0, 0, 1, 0, 0 }
+    };
+
+    static int[,] weightedGraph =
+    {
+        { 0, 4, 2, 0, 0 },
+        { 4, 0, 0, 5, 0 },
+        { 2, 0, 0, 0, 3 },
+        { 0, 5, 0, 0, 0 },
+        { 0, 0, 3, 0, 0 }
+    };
+
+    static int n = 5;
+
+    // 1. Поиск в глубину
+    static void DFS(int v, bool[] visited)
+    {
+        visited[v] = true;
+        Console.Write((v + 1) + " ");
+
+        for (int i = 0; i < n; i++)
+        {
+            if (graph[v, i] == 1 && !visited[i])
+                DFS(i, visited);
+        }
+    }
+
+    // 2. Поиск в ширину
+    static void BFS(int start)
+    {
+        bool[] visited = new bool[n];
+        Queue<int> queue = new Queue<int>();
+
+        visited[start] = true;
+        queue.Enqueue(start);
+
+        while (queue.Count > 0)
+        {
+            int v = queue.Dequeue();
+            Console.Write((v + 1) + " ");
+
+            for (int i = 0; i < n; i++)
+            {
+                if (graph[v, i] == 1 && !visited[i])
+                {
+                    visited[i] = true;
+                    queue.Enqueue(i);
+                }
+            }
+        }
+    }
+
+    // 3. Поиск циклов в неориентированном графе
+    static bool HasCycle(int v, int parent, bool[] visited)
+    {
+        visited[v] = true;
+
+        for (int i = 0; i < n; i++)
+        {
+            if (graph[v, i] == 0)
+                continue;
+
+            if (!visited[i])
+            {
+                if (HasCycle(i, v, visited))
+                    return true;
+            }
+            else if (i != parent)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    // 4. Алгоритм Дейкстры
+    static void Dijkstra(int start)
+    {
+        int[] distance = new int[n];
+        bool[] visited = new bool[n];
+
+        for (int i = 0; i < n; i++)
+            distance[i] = int.MaxValue;
+
+        distance[start] = 0;
+
+        for (int step = 0; step < n; step++)
+        {
+            int v = -1;
+
+            for (int i = 0; i < n; i++)
+            {
+                if (!visited[i] && (v == -1 || distance[i] < distance[v]))
+                    v = i;
+            }
+
+            if (v == -1 || distance[v] == int.MaxValue)
+                break;
+
+            visited[v] = true;
+
+            for (int i = 0; i < n; i++)
+            {
+                if (weightedGraph[v, i] > 0 && !visited[i] && distance[v] + weightedGraph[v, i] < distance[i])
+                {
+                    distance[i] = distance[v] + weightedGraph[v, i];
+                }
+            }
+        }
+
+        for (int i = 0; i < n; i++)
+        {
+            Console.WriteLine(
+                $"До вершины {i + 1}: " + (distance[i] == int.MaxValue ? "нет пути" : distance[i].ToString())
+            );
+        }
+    }
+
+    static void Main()
+    {
+        Console.OutputEncoding = System.Text.Encoding.UTF8;
+
+        Console.WriteLine("1. Поиск в глубину (DFS):");
+        DFS(0, new bool[n]);
+
+        Console.WriteLine("\n\n2. Поиск в ширину (BFS):");
+        BFS(0);
+
+        Console.WriteLine("\n\n3. Поиск циклов:");
+
+        bool[] cycleVisited = new bool[n];
+        bool hasCycle = false;
+
+        for (int i = 0; i < n; i++)
+        {
+            if (!cycleVisited[i])
+            {
+                if (HasCycle(i, -1, cycleVisited))
+                {
+                    hasCycle = true;
+                    break;
+                }
+            }
+        }
+
+        Console.WriteLine(hasCycle ? "Цикл найден." : "Циклов нет.");
+
+        Console.WriteLine("\n4. Алгоритм Дейкстры:");
+        Dijkstra(0);
+    }
+}

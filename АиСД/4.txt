@@ -1,0 +1,225 @@
+using System;
+
+using System;
+
+    class TFigure
+    {
+        public virtual double Perimeter()
+        {
+            return 0;
+        }
+        public virtual double Area()
+        {
+            return 0;
+        }
+        public virtual void Verify(double x, double y)
+        {
+            
+        }
+        public virtual (double X, double Y) GetCenter()
+        {
+            return (0, 0);
+        }
+
+        public void Report()
+        {
+            var center = GetCenter();
+
+            Console.WriteLine("Класс: " + GetType().Name);
+            Console.WriteLine("Периметр P = " + Math.Round(Perimeter(), 3));
+            Console.WriteLine("Площадь S = " + Math.Round(Area(), 3));
+            Console.WriteLine($"Центр фигуры ({Math.Round(center.X, 3)}; {Math.Round(center.Y, 3)})");
+            Console.WriteLine();
+        }
+    }
+
+    class TRectangle : TFigure
+    {
+        public double X1, Y1, X2, Y2;
+        public TRectangle(double x1_, double y1_, double x2_, double y2_)
+        {
+            X1 = x1_;
+            Y1 = y1_;
+            X2 = x2_;
+            Y2 = y2_;
+        }
+        public override double Perimeter()
+        {
+            return 2 * ((X2 - X1) + (Y2 - Y1));
+        }
+        public override double Area()
+        {
+            return (X2 - X1) * (Y2 - Y1);
+        }
+        public override void Verify(double x, double y)
+        {
+            double xmin = Math.Min(X1, X2);
+            double xmax = Math.Max(X1, X2);
+            double ymin = Math.Min(Y1, Y2);
+            double ymax = Math.Max(Y1, Y2);
+            if (x >= xmin && x <= xmax && y >= ymin && y <= ymax)
+            {
+                Console.WriteLine("Точка внутри");
+            }
+            else
+            {
+                Console.WriteLine("Точка снаружи");
+            }
+        }
+        public override (double X, double Y) GetCenter()
+        {
+            return ((X1 + X2) / 2.0, (Y1 + Y2) / 2.0);
+        }
+    }
+
+    class TTriangle : TFigure
+    {
+        public double X1, Y1, X2, Y2, X3, Y3;
+        public TTriangle(double x1_, double y1_, double x2_, double y2_, double x3_, double y3_)
+        {
+            X1 = x1_;
+            Y1 = y1_;
+            X2 = x2_;
+            Y2 = y2_;
+            X3 = x3_;
+            Y3 = y3_;
+        }
+        public double Side(double xa, double ya, double xb, double yb)
+        {
+            return Math.Sqrt((xb - xa) * (xb - xa) + (yb - ya) * (yb - ya));
+        }
+        public override double Perimeter()
+        {
+            return Side(X1, Y1, X2, Y2) + Side(X2, Y2, X3, Y3) + Side(X3, Y3, X1, Y1);
+        }
+        public override double Area()
+        {
+            return Math.Abs((X2 - X1) * (Y3 - Y1) - (X3 - X1) * (Y2 - Y1)) / 2;
+        }
+        public override void Verify(double x, double y)
+        {
+            double s1 = ((Y2 - Y3) * (x - X3) + (X3 - X2) * (y - Y3)) / ((Y2 - Y3) * (X1 - X3) + (X3 - X2) * (Y1 - Y3));
+            double s2 = ((Y3 - Y1) * (x - X3) + (X1 - X3) * (y - Y3)) / ((Y2 - Y3) * (X1 - X3) + (X3 - X2) * (Y1 - Y3));
+            double s3 = 1 - s1 - s2;
+            if (s1 >= 0 && s2 >= 0 && s3 >= 0)
+            {
+                Console.WriteLine("Точка внутри");
+            }
+            else
+            {
+                Console.WriteLine("Точка снаружи");
+            }
+        }
+        public override (double X, double Y) GetCenter()
+        {
+            return ((X1 + X2 + X3) / 3.0, (Y1 + Y2 + Y3) / 3.0);
+        }
+    }
+
+    class TCircle : TFigure
+    {
+        public double CX, CY, R;
+        public TCircle(double cx_, double cy_, double r_)
+        {
+            CX = cx_;
+            CY = cy_;
+            R = r_;
+        }
+        public override double Perimeter()
+        {
+            return 2 * Math.PI * R;
+        }
+        public override double Area()
+        {
+            return Math.PI * R * R;
+        }
+        public override void Verify(double x, double y)
+        {
+            double d = Math.Sqrt((x - CX) * (x - CX) + (y - CY) * (y - CY));
+            if (d <= R)
+            {
+                Console.WriteLine("Точка внутри");
+            }
+            else
+            {
+                Console.WriteLine("Точка снаружи");
+            }
+        }
+        public override (double X, double Y) GetCenter()
+        {
+            return (CX, CY);
+        }
+    }
+    class TRing : TCircle
+    {
+        public double R2;
+        public TRing(double cx, double cy, double r, double r2_) : base(cx, cy, r)
+        {
+            R2 = r2_;
+        }
+        public override double Perimeter()
+        {
+            return 2 * Math.PI * R + 2 * Math.PI * R2;
+        }
+        public override double Area()
+        {
+            return Math.PI * R * R - Math.PI * R2 * R2;
+        }
+        public override void Verify(double x, double y)
+        {
+            double d = Math.Sqrt((x - CX) * (x - CX) + (y - CY) * (y - CY));
+            if (d <= R && d >= R2)
+            {
+                Console.WriteLine("Точка внутри");
+            }
+            else
+            {
+                Console.WriteLine("Точка снаружи");
+            }
+        }
+    }
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine();
+            Console.WriteLine("--------------Лабораторная работа №4---------------");
+            Console.WriteLine("Разработка консольных приложений с применением ООП");
+            Console.WriteLine("Выполнил Шамсияров Ленар, гр. 851-82");
+            Console.WriteLine();
+
+            TRectangle rect = new TRectangle(0, 0, 4, 3);
+            TTriangle tri = new TTriangle(0, 0, 4, 0, 0, 3);
+            TCircle circle = new TCircle(0, 0, 5);
+            TRing ring = new TRing(0, 0, 5, 2);
+
+            rect.Report();
+            tri.Report();
+            circle.Report();
+            ring.Report();
+
+            Console.Write("Введите координаты точки (x y) через пробел: ");
+            string line = Console.ReadLine();
+            
+            if (string.IsNullOrWhiteSpace(line)) return;
+            
+            string[] parts = line.Split(' ');
+            double x = Convert.ToDouble(parts[0]);
+            double y = Convert.ToDouble(parts[1]);
+            Console.WriteLine();
+
+            Console.WriteLine("Проверка точки (" + x + "; " + y + "):");
+            Console.Write("Прямоугольник: ");
+            rect.Verify(x, y);
+            Console.Write("Треугольник:   ");
+            tri.Verify(x, y);
+            Console.Write("Круг:          ");
+            circle.Verify(x, y);
+            Console.Write("Кольцо:        ");
+            ring.Verify(x, y);
+
+            Console.WriteLine();
+            Console.WriteLine("Для завершения нажмите любую клавишу на клавиатуре...");
+            Console.ReadKey();
+        }
+    }

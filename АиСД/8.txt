@@ -1,0 +1,135 @@
+//8
+using System;
+
+class Program
+{
+    class MinHeap
+    {
+        private int[] massive;
+        private int count;
+
+        public MinHeap(int capacity)
+        {
+            massive = new int[capacity];
+            count = 0;
+        }
+
+        public int Peek()
+        {
+            if (count == 0)
+            {
+                Console.WriteLine("Куча пуста.");
+            }
+
+            return massive[0];
+        }
+
+        public void Add(int value)
+        {
+            if (count >= massive.Length)
+            {
+                Console.WriteLine("Куча заполнена.");
+            }
+
+            massive[count] = value;
+            count++;
+
+            SortUp(count - 1);
+        }
+
+        public void SortUp(int i)
+        {
+            int parentIndex = (i - 1) / 2;
+
+            while (i > 0 && massive[i] < massive[parentIndex])
+            {
+                int temp = massive[i];
+                massive[i] = massive[parentIndex];
+                massive[parentIndex] = temp;
+
+                i = parentIndex;
+                parentIndex = (i - 1) / 2;
+            }
+        }
+
+        public void RemoveRoot()
+        {
+            if (count == 0)
+            {
+                Console.WriteLine("Куча пуста.");
+            }
+
+            massive[0] = massive[count - 1];
+            count--;
+
+            if (count > 0)
+            {
+                SortDown(0);
+            }
+        }
+
+        public void SortDown(int i)
+        {
+            while (true)
+            {
+                int leftNum = 2 * i + 1;
+                int rightNum = 2 * i + 2;
+                int smallest = i;
+
+                if (leftNum < count && massive[leftNum] < massive[smallest])
+                {
+                    smallest = leftNum;
+                }
+
+                if (rightNum < count && massive[rightNum] < massive[smallest])
+                {
+                    smallest = rightNum;
+                }
+
+                if (smallest == i)
+                {
+                    break;
+                }
+
+                int temp = massive[i];
+                massive[i] = massive[smallest];
+                massive[smallest] = temp;
+
+                i = smallest;
+            }
+        }
+
+        public void Show()
+        {
+            for (int i = 0; i < count; i++)
+            {
+                Console.Write(massive[i] + " ");
+            }
+
+            Console.WriteLine();
+        }
+    }
+
+    static void Main(string[] args)
+    {
+        MinHeap heap = new MinHeap(10);
+
+        heap.Add(8);
+        heap.Add(3);
+        heap.Add(10);
+        heap.Add(1);
+        heap.Add(5);
+
+        Console.WriteLine("Исходная куча:");
+        heap.Show();
+
+        Console.WriteLine("Корневой элемент: " + heap.Peek());
+
+        heap.RemoveRoot();
+
+        Console.WriteLine("После удаления корня:");
+        heap.Show();
+
+        Console.WriteLine("Новый корень: " + heap.Peek());
+    }
+}

@@ -1,0 +1,14 @@
+/Users/lenar/Desktop/sharp/Sharp/bin/Debug/net9.0/Sharp
+/Users/lenar/Desktop/sharp/Sharp/bin/Debug/net9.0/Sharp.deps.json
+/Users/lenar/Desktop/sharp/Sharp/bin/Debug/net9.0/Sharp.runtimeconfig.json
+/Users/lenar/Desktop/sharp/Sharp/bin/Debug/net9.0/Sharp.dll
+/Users/lenar/Desktop/sharp/Sharp/bin/Debug/net9.0/Sharp.pdb
+/Users/lenar/Desktop/sharp/Sharp/obj/Debug/net9.0/Sharp.GeneratedMSBuildEditorConfig.editorconfig
+/Users/lenar/Desktop/sharp/Sharp/obj/Debug/net9.0/Sharp.AssemblyInfoInputs.cache
+/Users/lenar/Desktop/sharp/Sharp/obj/Debug/net9.0/Sharp.AssemblyInfo.cs
+/Users/lenar/Desktop/sharp/Sharp/obj/Debug/net9.0/Sharp.csproj.CoreCompileInputs.cache
+/Users/lenar/Desktop/sharp/Sharp/obj/Debug/net9.0/Sharp.dll
+/Users/lenar/Desktop/sharp/Sharp/obj/Debug/net9.0/refint/Sharp.dll
+/Users/lenar/Desktop/sharp/Sharp/obj/Debug/net9.0/Sharp.pdb
+/Users/lenar/Desktop/sharp/Sharp/obj/Debug/net9.0/Sharp.genruntimeconfig.cache
+/Users/lenar/Desktop/sharp/Sharp/obj/Debug/net9.0/ref/Sharp.dll

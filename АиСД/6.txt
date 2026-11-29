@@ -1,0 +1,338 @@
+////////////////////////////////////////////////////////////////////////////////////////////////
+первое задание
+
+using System;
+using System.IO;
+
+class MyStack<T>
+{
+    private T[] items;
+    private int count;
+
+    public MyStack(int capacity = 10)
+    {
+        items = new T[capacity];
+        count = 0;
+    }
+
+    public bool IsEmpty()
+    {
+        return count == 0;
+    }
+
+    // Добавление элемента в стек
+    public void Push(T item)
+    {
+        if (count == items.Length)
+        {
+            Array.Resize(ref items, items.Length * 2);
+        }
+
+        items[count] = item;
+        count++;
+    }
+
+    // Извлечение верхнего элемента
+    public T Pop()
+    {
+        if (IsEmpty())
+            throw new InvalidOperationException("Стек пуст!");
+
+        count--;
+        T item = items[count];
+        items[count] = default!;
+        return item;
+    }
+
+    // Просмотр верхнего элемента
+    public T Peek()
+    {
+        if (IsEmpty())
+            throw new InvalidOperationException("Стек пуст!");
+
+        return items[count - 1];
+    }
+
+    // Очистка стека
+    public void Clear()
+    {
+        Array.Clear(items, 0, items.Length);
+        count = 0;
+    }
+}
+
+class Program
+{
+    static bool IsCorrect(string expression)
+    {
+        MyStack<char> stack = new MyStack<char>();
+
+        foreach (char c in expression)
+        {
+            if (c == '(' || c == '[' || c == '{')
+            {
+                stack.Push(c);
+            }
+            else if (c == ')' || c == ']' || c == '}')
+            {
+                if (stack.IsEmpty())
+                    return false;
+
+                char open = stack.Pop();
+
+                if (c == ')' && open != '(')
+                    return false;
+
+                if (c == ']' && open != '[')
+                    return false;
+
+                if (c == '}' && open != '{')
+                    return false;
+            }
+        }
+
+        return stack.IsEmpty();
+    }
+
+    static void Main()
+    {
+        string fileName = "expressions.txt";
+
+        if (!File.Exists(fileName))
+        {
+            Console.WriteLine("Файл expressions.txt не найден!");
+            Console.WriteLine("Положите его в папку проекта.");
+            return;
+        }
+
+        string[] expressions = File.ReadAllLines(fileName);
+
+        Console.WriteLine("ПРАВИЛЬНЫЕ ВЫРАЖЕНИЯ:");
+
+        foreach (string expression in expressions)
+        {
+            if (IsCorrect(expression))
+                Console.WriteLine(expression);
+        }
+
+        Console.WriteLine();
+        Console.WriteLine("НЕПРАВИЛЬНЫЕ ВЫРАЖЕНИЯ:");
+
+        foreach (string expression in expressions)
+        {
+            if (!IsCorrect(expression))
+                Console.WriteLine(expression);
+        }
+    }
+
+в файл expressions.txt
+
+(5+[4*(3+2)-7)+9]
+{3+[5*(6+3)*(56/[7+1]*{3+5}*7)-[4+5]*7]-7}
+((2+3)*4)
+([)]
+((5+2)
+
+////////////////////////////////////////////////////////////////////////////////////////////////
+второе задание 
+
+using System;
+
+class MyQueue<T>
+{
+    private class Node
+    {
+        public T Data;
+        public Node? Next;
+        public Node? Prev;
+
+        public Node(T data)
+        {
+            Data = data;
+            Next = null;
+            Prev = null;
+        }
+    }
+
+    private Node? head;
+    private Node? tail;
+
+    public bool IsEmpty()
+    {
+        return head == null;
+    }
+
+    public void Enqueue(T item)
+    {
+        Node newNode = new Node(item);
+
+        if (IsEmpty())
+        {
+            head = tail = newNode;
+        }
+        else
+        {
+            tail!.Next = newNode;
+            newNode.Prev = tail;
+            tail = newNode;
+        }
+    }
+
+    public T Dequeue()
+    {
+        if (IsEmpty())
+            throw new InvalidOperationException("Очередь пуста!");
+
+        T item = head!.Data;
+        head = head.Next;
+
+        if (head != null)
+            head.Prev = null;
+        else
+            tail = null;
+
+        return item;
+    }
+
+    public T Peek()
+    {
+        if (IsEmpty())
+            throw new InvalidOperationException("Очередь пуста!");
+
+        return head!.Data;
+    }
+
+    public void Clear()
+    {
+        head = null;
+        tail = null;
+    }
+}
+
+class Program
+{
+    // Проверка, какая карта побеждает
+    static bool FirstWins(int a, int b)
+    {
+        if (a == 0 && b == 9)
+            return true;
+
+        if (a == 9 && b == 0)
+            return false;
+
+        return a > b;
+    }
+
+    static void Main()
+    {
+        MyQueue<int> player1 = new MyQueue<int>();
+        MyQueue<int> player2 = new MyQueue<int>();
+
+        // Создаём карты от 0 до 9
+        int[] cards = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
+
+        // Перемешиваем карты случайным образом
+        Random random = new Random();
+
+        for (int i = cards.Length - 1; i > 0; i--)
+        {
+            int j = random.Next(i + 1);
+
+            int temp = cards[i];
+            cards[i] = cards[j];
+            cards[j] = temp;
+        }
+
+        // Раздаём по 5 карт каждому игроку
+        for (int i = 0; i < cards.Length; i++)
+        {
+            if (i < 5)
+                player1.Enqueue(cards[i]);
+            else
+                player2.Enqueue(cards[i]);
+        }
+
+        Console.WriteLine("ИГРА «ПЬЯНИЦА»");
+        Console.WriteLine();
+
+        Console.Write("Карты первого игрока: ");
+        foreach (int card in cards[..5])
+            Console.Write(card + " ");
+
+        Console.WriteLine();
+
+        Console.Write("Карты второго игрока: ");
+        foreach (int card in cards[5..])
+            Console.Write(card + " ");
+
+        Console.WriteLine("\n");
+        Console.WriteLine("Начинаем игру!");
+
+        int moves = 0;
+        const int maxMoves = 100000;
+
+        while (!player1.IsEmpty() &&
+               !player2.IsEmpty() &&
+               moves < maxMoves)
+        {
+            int card1 = player1.Dequeue();
+            int card2 = player2.Dequeue();
+
+            moves++;
+
+            Console.WriteLine(
+                $"Ход {moves}: игрок 1 — {card1}, игрок 2 — {card2}");
+
+            if (FirstWins(card1, card2))
+            {
+                player1.Enqueue(card1);
+                player1.Enqueue(card2);
+
+                Console.WriteLine("Выиграл игрок 1");
+            }
+            else
+            {
+                player2.Enqueue(card1);
+                player2.Enqueue(card2);
+
+                Console.WriteLine("Выиграл игрок 2");
+            }
+
+            Console.WriteLine(
+                $"Осталось карт: игрок 1 — {CountCards(player1)}, " +
+                $"игрок 2 — {CountCards(player2)}");
+
+            Console.WriteLine();
+        }
+
+        Console.WriteLine("ИГРА ОКОНЧЕНА");
+        Console.WriteLine($"Количество ходов: {moves}");
+
+        if (player1.IsEmpty())
+            Console.WriteLine("Победитель: игрок 2");
+        else if (player2.IsEmpty())
+            Console.WriteLine("Победитель: игрок 1");
+        else
+            Console.WriteLine("Игра не завершилась за отведённое количество ходов.");
+    }
+
+    static int CountCards(MyQueue<int> queue)
+    {
+        // Временно переносим карты в массив,
+        // чтобы посчитать их количество, не теряя порядок.
+        MyQueue<int> temp = new MyQueue<int>();
+        int count = 0;
+
+        while (!queue.IsEmpty())
+        {
+            int card = queue.Dequeue();
+            temp.Enqueue(card);
+            count++;
+        }
+
+        while (!temp.IsEmpty())
+            queue.Enqueue(temp.Dequeue());
+
+        return count;
+    }
+}

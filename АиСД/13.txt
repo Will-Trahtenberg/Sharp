@@ -1,0 +1,73 @@
+
+using System;
+
+class Program
+{
+
+    // Вычисление префикс-функции
+    static int[] PrefixFunction(string word)
+    {
+        int[] pi = new int[word.Length];
+
+        for (int i = 1; i < word.Length; i++)
+        {
+            int j = pi[i - 1];
+
+            while (j > 0 && word[i] != word[j])
+                j = pi[j - 1];
+
+            if (word[i] == word[j])
+                j++;
+
+            pi[i] = j;
+        }
+
+        return pi;
+    }
+
+    // Поиск слова алгоритмом КМП
+    static void KMPSearch(string text, string word)
+    {
+        int[] pi = PrefixFunction(word);
+        int j = 0;
+
+        Console.WriteLine("\nПоиск алгоритмом КМП:");
+
+        for (int i = 0; i < text.Length; i++)
+        {
+            while (j > 0 && text[i] != word[j])
+                j = pi[j - 1];
+
+            if (text[i] == word[j])
+                j++;
+
+            if (j == word.Length)
+            {
+                int position = i - word.Length + 1;
+                Console.WriteLine($"Слово найдено. Позиция: {position}");
+                j = pi[j - 1];
+            }
+        }
+    }
+
+
+    static void Main()
+    {
+        
+        Console.Write("\nВведите текст: ");
+        string text = Console.ReadLine();
+
+        Console.Write("Введите слово для поиска: ");
+        string word = Console.ReadLine();
+
+        if (string.IsNullOrEmpty(word))
+        {
+            Console.WriteLine("Слово для поиска не должно быть пустым.");
+        }
+        else
+        {
+            KMPSearch(text, word);
+        }
+
+    }
+}

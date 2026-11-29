@@ -1,0 +1,97 @@
+using System;
+namespace Program
+{
+    class TEquation
+    {
+        public double A, B, C;
+        public TEquation(double a_, double b_, double c_)
+        {
+            A = a_;
+            B = b_;
+            C = c_;
+        }
+        public void Roots()
+        {
+            Console.WriteLine(A + "x^2+" + B + "x+" + C + "=0");
+            if (A == 0)
+            {
+                Console.WriteLine("при A = 0 уравнение линейное");
+                if (B != 0)
+                {
+                    double x = -C / B;
+                    Console.WriteLine("Один корень: x = " + Math.Round(x, 3));
+                }
+                else
+                {
+                    if (C == 0)
+                    {
+                        Console.WriteLine("Бесконечно много решений");
+                    }
+                    else
+                    {
+                        Console.WriteLine("Корней нет");
+                    }
+                }
+                Console.WriteLine();
+                return;
+            }
+            double D = B * B - 4 * A * C;
+            Console.WriteLine("Дискриминант D = " + Math.Round(D, 3));
+            if (A > 0)
+            {
+                Console.WriteLine("Ветви параболы направлены вверх");
+            }
+            else if (A < 0)
+            {
+                Console.WriteLine("Ветви параболы направлены вниз");
+            }
+            double x0 = -B / (2 * A);
+            double y0 = A * x0 * x0 + B * x0 + C;
+            Console.WriteLine("Вершина параболы: (" + Math.Round(x0, 3) + "; " + Math.Round(y0, 3) + ")");
+            if (D > 0)
+            {
+                double x1 = (-B + Math.Sqrt(D)) / (2 * A);
+                double x2 = (-B - Math.Sqrt(D)) / (2 * A);
+                Console.WriteLine("Два корня:");
+                Console.WriteLine("x1 = " + Math.Round(x1, 3));
+                Console.WriteLine("x2 = " + Math.Round(x2, 3));
+            }
+            else if (D == 0)
+            {
+                double x = -B / (2 * A);
+                Console.WriteLine("Один корень: x = " + Math.Round(x, 3));
+            }
+            else
+            {
+                Console.WriteLine("Корней нет");
+            }
+
+            Console.WriteLine();
+        }
+    }
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine();
+            Console.WriteLine("------Лабораторная работа №3-----");
+            Console.WriteLine("Решение произвольного квадратного уравнения");
+            Console.WriteLine("Выполнил Шамсияров Ленар, гр. 851-82");
+            Console.WriteLine();
+
+            TEquation eq1 = new TEquation(1, -3, 2);
+            TEquation eq2 = new TEquation(-1, -2, 1);
+            TEquation eq3 = new TEquation(0, 2, -4);
+            TEquation eq4 = new TEquation(2, 5, -3);
+
+            eq1.Roots();
+            eq2.Roots();
+            eq3.Roots();
+            eq4.Roots();
+
+            Console.WriteLine();
+            Console.WriteLine("Для завершения нажмите любую клавишу на клавиатуре...");
+            Console.ReadKey();
+        }
+    }
+}

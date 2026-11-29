@@ -1,0 +1,265 @@
+using System;
+
+class Program
+{
+    // Быстрая сортировка
+    static void QuickSort(int[] array, int left, int right)
+    {
+        int i = left;
+        int j = right;
+        int pivot = array[(left + right) / 2];
+
+        while (i <= j)
+        {
+            while (array[i] < pivot)
+                i++;
+
+            while (array[j] > pivot)
+                j--;
+
+            if (i <= j)
+            {
+                int temp = array[i];
+                array[i] = array[j];
+                array[j] = temp;
+
+                i++;
+                j--;
+            }
+        }
+
+        if (left < j)
+            QuickSort(array, left, j);
+
+        if (i < right)
+            QuickSort(array, i, right);
+    }
+
+    // Сортировка простым извлечением (выбором)
+    static void SelectionSort(int[] array)
+    {
+        for (int i = 0; i < array.Length - 1; i++)
+        {
+            int minIndex = i;
+
+            for (int j = i + 1; j < array.Length; j++)
+            {
+                if (array[j] < array[minIndex])
+                    minIndex = j;
+            }
+
+            int temp = array[i];
+            array[i] = array[minIndex];
+            array[minIndex] = temp;
+        }
+    }
+
+    // Бинарный поиск
+    static int BinarySearch(int[] array, int number)
+    {
+        int left = 0;
+        int right = array.Length - 1;
+
+        while (left <= right)
+        {
+            int middle = (left + right) / 2;
+
+            if (array[middle] == number)
+                return middle;
+
+            if (array[middle] < number)
+                left = middle + 1;
+            else
+                right = middle - 1;
+        }
+
+        return -1;
+    }
+
+
+    static void Main()
+    {
+        Console.Write("Введите количество элементов массива: ");
+        int n = int.Parse(Console.ReadLine());
+
+        int[] original = new int[n];
+
+        for (int i = 0; i < n; i++)
+        {
+            Console.Write($"Введите элемент {i + 1}: ");
+            original[i] = int.Parse(Console.ReadLine());
+        }
+
+        Console.WriteLine("\nИсходный массив:");
+        Console.WriteLine(string.Join(" ", original));
+
+        int[] quickArray = (int[])original.Clone();
+        QuickSort(quickArray, 0, quickArray.Length - 1);
+
+        Console.WriteLine("\nПосле быстрой сортировки:");
+        Console.WriteLine(string.Join(" ", quickArray));
+
+        int[] selectionArray = (int[])original.Clone();
+        SelectionSort(selectionArray);
+
+        Console.WriteLine("\nПосле сортировки простым извлечением:");
+        Console.WriteLine(string.Join(" ", selectionArray));
+        
+        Console.WriteLine("\nПосле сортировки простым извлечением:");
+        Console.WriteLine(string.Join(" ", selectionArray));
+
+
+        Console.Write("\nВведите число для поиска: ");
+        int number = int.Parse(Console.ReadLine());
+
+        int index = BinarySearch(quickArray, number);
+
+        if (index != -1)
+            Console.WriteLine($"Число найдено! Индекс: {index}");
+        else
+            Console.WriteLine("Число не найдено.");
+
+    }
+}
+
+///////////////////////////////////////////////
+второе задание
+
+using System;
+
+class Program
+{
+
+    // Вычисление префикс-функции
+    static int[] PrefixFunction(string word)
+    {
+        int[] pi = new int[word.Length];
+
+        for (int i = 1; i < word.Length; i++)
+        {
+            int j = pi[i - 1];
+
+            while (j > 0 && word[i] != word[j])
+                j = pi[j - 1];
+
+            if (word[i] == word[j])
+                j++;
+
+            pi[i] = j;
+        }
+
+        return pi;
+    }
+
+    // Поиск слова алгоритмом КМП
+    
+    // Поиск слова алгоритмом КМП
+    static void KMPSearch(string text, string word)
+    {
+        int[] pi = PrefixFunction(word);
+        int j = 0;
+        bool found = false;
+
+        Console.WriteLine("\nПоиск алгоритмом КМП:");
+
+        for (int i = 0; i < text.Length; i++)
+        {
+            while (j > 0 && text[i] != word[j])
+                j = pi[j - 1];
+
+            if (text[i] == word[j])
+                j++;
+
+            if (j == word.Length)
+            {
+                int position = i - word.Length + 1;
+
+                Console.WriteLine(
+                    $"Сдвиг: {position}\n" +
+                    text + "\n" +
+                    new string(' ', position) + word);
+
+                Console.WriteLine($"Слово найдено на позиции {position}\n");
+
+                found = true;
+                j = pi[j - 1];
+            }
+        }
+
+        if (!found)
+            Console.WriteLine("Слово не найдено.");
+    }
+
+    // Поиск слова алгоритмом Боуэра — Мура
+    static void BoyerMooreSearch(string text, string word)
+    {
+        int n = text.Length;
+        int m = word.Length;
+
+        int[] last = new int[char.MaxValue + 1];
+
+        for (int i = 0; i < last.Length; i++)
+            last[i] = -1;
+
+        for (int i = 0; i < m; i++)
+            last[word[i]] = i;
+
+        int shift = 0;
+        bool found = false;
+
+        Console.WriteLine("\nПоиск алгоритмом Боуэра — Мура:");
+
+        while (shift <= n - m)
+        {
+            int j = m - 1;
+
+            while (j >= 0 && word[j] == text[shift + j])
+                j--;
+
+            Console.WriteLine($"Сдвиг: {shift}");
+            Console.WriteLine(text);
+            Console.WriteLine(new string(' ', shift) + word);
+            Console.WriteLine();
+
+            if (j < 0)
+            {
+                Console.WriteLine($"Слово найдено на позиции {shift}\n");
+                found = true;
+
+                if (shift + m < n)
+                    shift += m - last[text[shift + m]];
+                else
+                    shift++;
+            }
+            else
+            {
+                int step = j - last[text[shift + j]];
+                shift += Math.Max(1, step);
+            }
+        }
+
+        if (!found)
+            Console.WriteLine("Слово не найдено.");
+    }
+
+    static void Main()
+    {
+        
+        Console.Write("\nВведите текст: ");
+        string text = Console.ReadLine();
+
+        Console.Write("Введите слово для поиска: ");
+        string word = Console.ReadLine();
+
+        if (string.IsNullOrEmpty(word))
+        {
+            Console.WriteLine("Слово для поиска не должно быть пустым.");
+        }
+        else
+        {
+            KMPSearch(text, word);
+            BoyerMooreSearch(text, word);
+        }
+    }
+}
+

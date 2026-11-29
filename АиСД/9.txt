@@ -1,0 +1,61 @@
+//9
+using System;
+
+class Program
+{
+    static void Main(string[] args)
+    {
+        Console.Write("Введите количество узлов: ");
+        int n = int.Parse(Console.ReadLine());
+
+        int[] tree = new int[n];
+
+        for (int i = 0; i < n; i++)
+        {
+            Console.Write($"Введите значение узла {i}: ");
+            tree[i] = int.Parse(Console.ReadLine());
+        }
+        
+        static void Preorder(int[] tree, int i)
+        {
+            if (i < 0 || i >= tree.Length)
+            {
+                return;
+            }
+            Console.Write(tree[i] + " ");
+            Preorder(tree, 2 * i + 1);
+            Preorder(tree, 2 * i + 2);
+        }
+
+        static void Postorder(int[] tree, int i)
+        {
+            if (i < 0 || i >= tree.Length)
+            {
+                return;
+            }
+            Postorder(tree, 2 * i + 1);
+            Postorder(tree, 2 * i + 2);
+            Console.Write(tree[i] + " ");
+        }
+
+        static void Inorder(int[] tree, int i)
+        {
+            if (i < 0 || i >= tree.Length)
+            {
+                return;
+            }
+            Inorder(tree, 2 * i + 1);
+            Console.Write(tree[i] + " ");
+            Inorder(tree, 2 * i + 2);
+        }
+
+        Preorder(tree, 0);
+        Console.WriteLine("Прямой обход");
+
+        Postorder(tree, 0);
+        Console.WriteLine("Обратный обход");
+
+        Inorder(tree, 0);
+        Console.WriteLine("Симметричный обход");
+    }
+}

@@ -1,0 +1,1473 @@
+ТиПИС ПЕРВОЕ задание
+
+using System;
+namespace Program
+{
+    class TRectangle
+    {
+        public double x1, y1, x2, y2;
+        public TRectangle(double xl_, double yl_, double xr_, double yr_)
+        {
+            x1 = xl_;
+            y1 = yl_;
+            x2 = xr_;
+            y2 = yr_;
+        }
+        public double Perimeter()
+        {
+            return 2 * ((x2 - x1) + (y2 - y1));
+        }
+        public double Area()
+        {
+            return (x2 - x1) * (y2 - y1);
+        }
+        public void Show()
+        {
+            Console.WriteLine("Левая нижняя вершина: (" + x1 + "; " + y1 + ")");
+            Console.WriteLine("Правая верхняя вершина: (" + x2 + "; " + y2 + ")");
+            Console.WriteLine("Периметр P = " + Perimeter());
+            Console.WriteLine("Площадь S = " + Area());
+            Console.WriteLine("Центр прямоугольника: (" + CenterX() + "; " + CenterY() + ")");
+            Console.WriteLine();
+        }
+        public bool IsInside(double px, double py)
+        {
+            if (px > x1 && px < x2 && py > y1 && py < y2)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+        public void Verify()
+            {
+                Console.Write("Введите X, Y точки через пробел: ");
+                string[] parts = Console.ReadLine().Split(' ');
+
+                double px = double.Parse(parts[0]);
+                double py = double.Parse(parts[1]);
+
+                if (IsInside(px, py) == true)
+                    {
+                        Console.WriteLine("точка внутри");
+                    }
+                else
+                    {
+                        Console.WriteLine("точка снаружи");
+                    }
+            }
+        public void CheckIntersect(TRectangle other)
+        {
+            if (this.x2 <= other.x1)
+            {
+                Console.WriteLine("RcA и RcB не пересекаются");
+            }
+            else if (other.x2 <= this.x1)
+            {
+                Console.WriteLine("RcA и RcB не пересекаются");
+            }
+                else if (this.y2 <= other.y1)
+            {
+                Console.WriteLine("RcA и RcB не пересекаются");
+            }
+            else if (other.y2 <= this.y1)
+            {
+                Console.WriteLine("RcA и RcB не пересекаются");
+            }
+            else
+            {
+                Console.WriteLine("RcA и RcB пересекаются");
+            }
+        }
+        public double CenterX()
+        {
+            return (x1 + x2) / 2;
+        }
+
+        public double CenterY()
+        {
+            return (y1 + y2) / 2;
+        }
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            TRectangle RcA = new TRectangle(0, 0, 4, 3);
+            TRectangle RcB = new TRectangle(2, 2, 7, 6);
+
+            Console.WriteLine();
+            Console.WriteLine("------Лабораторная работа №1-----");
+            Console.WriteLine("Выполнил Шамсияров Ленар, гр. 851-82");
+            Console.WriteLine();
+            Console.WriteLine("Прямоугольник RcA:");
+            RcA.Show();
+
+            Console.WriteLine("Прямоугольник RcB:");
+            RcB.Show();
+
+            Console.WriteLine();
+            Console.Write("Для RcA: ");
+            RcA.Verify();
+            Console.WriteLine();
+            Console.Write("Для RcB: ");
+            RcB.Verify();
+
+            Console.WriteLine();
+
+            RcA.CheckIntersect(RcB);
+
+            Console.WriteLine();
+            Console.WriteLine("Для завершения нажмите любую клавишу на клавиатуре...");
+            Console.ReadKey();
+        }
+    }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ТиПИС ВТОРОЕ задание 
+
+using System;
+namespace Program
+{
+    class TPoint
+    {
+        protected double x;
+        protected double y;
+        public TPoint(double x_, double y_)
+        {
+            x = x_;
+            y = y_;
+        }
+        public double X
+        {
+            get { return x; }
+            set { x = value; }
+        }
+        public double Y
+        {
+            get { return y; }
+            set { y = value; }
+        }
+        public virtual double Area()
+        {
+            return 0;
+        }
+        public virtual void Show()
+        {
+            Console.WriteLine($"Точка: координаты ({x}; {y})");
+            Console.WriteLine($"Площадь S =  {Area()}");
+        }
+        public virtual void Move(double dx, double dy)
+        {
+            x += dx;
+            y += dy;
+        }
+    }
+    class TRectangle : TPoint
+    {
+        private double length;
+        private double height;
+        public TRectangle(double x, double y, double length_, double height_)
+            : base(x, y)
+        {
+            length = length_;
+            height = height_;
+        }
+        public double Length
+        {
+            get { return length; }
+            set { length = value; }
+        }
+        public double Height
+        {
+            get { return height; }
+            set { height = value; }
+        }
+        public override double Area()
+        {
+            return length * height;
+        }
+        public override void Show()
+        {
+            Console.WriteLine($"Прямоугольник: левая верхняя вершина ({x}; {y}), длина d = {length}, высота h = {height}");
+            Console.WriteLine($"Площадь S =  {Area()}");
+        }
+        public override void Move(double dx, double dy)
+        {
+            base.Move(dx, dy);
+            Console.WriteLine($"Прямоугольник смещен на ({dx}; {dy}).");
+        }
+    }
+    //усложнение
+    class TTriangle : TPoint
+    {
+        private double baseSide;
+        private double height;
+        public TTriangle(double x, double y, double baseSide, double height)
+            : base(x, y)
+        {
+            this.baseSide = baseSide;
+            this.height = height;
+        }
+        public double BaseSide
+        {
+            get { return baseSide; }
+            set { baseSide = value; }
+        }
+        public double Height
+        {
+            get { return height; }
+            set { height = value; }
+        }
+        public override double Area()
+        {
+            return 0.5 * baseSide * height;
+        }
+        public override void Show()
+        {
+            Console.WriteLine($"Треугольник: вершина ({x}; {y}), основание b = {baseSide}, высота h = {height}");
+            Console.WriteLine($"Площадь S = {Area()}");
+        }
+        public override void Move(double dx, double dy)
+        {
+            base.Move(dx, dy);
+            Console.WriteLine($"Треугольник смещен на ({dx}; {dy}).");
+        }
+    }
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine();
+            Console.WriteLine("-------Лабораторная работа №2-------");
+            Console.WriteLine("Выполнил Шамсияров Ленар, гр. 851-82");
+            Console.WriteLine();
+            Console.WriteLine("    Экземпляр класса TPoint    ");
+            TPoint point = new TPoint(3, 5);
+            point.Show();
+            Console.WriteLine("\nСмещение точки на (2; -1):");
+            point.Move(2, -1);
+            point.Show();
+
+            Console.WriteLine();
+
+            Console.WriteLine("    Экземпляр класса TRectangle    ");
+            TRectangle rect = new TRectangle(1, 2, 6, 4);
+            rect.Show();
+
+            Console.WriteLine("\nСмещение прямоугольника на (3; 3):");
+            rect.Move(3, 3);
+            rect.Show();
+
+            Console.WriteLine();
+
+            Console.WriteLine("усложнение Экземпляр класса TTriangle    ");
+            TTriangle triangle = new TTriangle(0, 0, 8, 5);
+            triangle.Show();
+
+            Console.WriteLine("\nСмещение треугольника на (-2; 4):");
+            triangle.Move(-2, 4);
+            triangle.Show();
+
+            Console.WriteLine("\nНажмите любую клавишу для выхода...");
+            Console.ReadKey();
+        }
+    }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ТиПИС ТРЕТЬЕ задание
+
+using System;
+namespace Program
+{
+    class TEquation
+    {
+        public double A, B, C;
+        public TEquation(double a_, double b_, double c_)
+        {
+            A = a_;
+            B = b_;
+            C = c_;
+        }
+        public void Roots()
+        {
+            Console.WriteLine(A + "x^2+" + B + "x+" + C + "=0");
+            if (A == 0)
+            {
+                Console.WriteLine("при A = 0 уравнение линейное");
+                if (B != 0)
+                {
+                    double x = -C / B;
+                    Console.WriteLine("Один корень: x = " + Math.Round(x, 3));
+                }
+                else
+                {
+                    if (C == 0)
+                    {
+                        Console.WriteLine("Бесконечно много решений");
+                    }
+                    else
+                    {
+                        Console.WriteLine("Корней нет");
+                    }
+                }
+                Console.WriteLine();
+                return;
+            }
+            double D = B * B - 4 * A * C;
+            Console.WriteLine("Дискриминант D = " + Math.Round(D, 3));
+            if (A > 0)
+            {
+                Console.WriteLine("Ветви параболы направлены вверх");
+            }
+            else if (A < 0)
+            {
+                Console.WriteLine("Ветви параболы направлены вниз");
+            }
+            double x0 = -B / (2 * A);
+            double y0 = A * x0 * x0 + B * x0 + C;
+            Console.WriteLine("Вершина параболы: (" + Math.Round(x0, 3) + "; " + Math.Round(y0, 3) + ")");
+            if (D > 0)
+            {
+                double x1 = (-B + Math.Sqrt(D)) / (2 * A);
+                double x2 = (-B - Math.Sqrt(D)) / (2 * A);
+                Console.WriteLine("Два корня:");
+                Console.WriteLine("x1 = " + Math.Round(x1, 3));
+                Console.WriteLine("x2 = " + Math.Round(x2, 3));
+            }
+            else if (D == 0)
+            {
+                double x = -B / (2 * A);
+                Console.WriteLine("Один корень: x = " + Math.Round(x, 3));
+            }
+            else
+            {
+                Console.WriteLine("Корней нет");
+            }
+
+            Console.WriteLine();
+        }
+    }
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine();
+            Console.WriteLine("------Лабораторная работа №3-----");
+            Console.WriteLine("Решение произвольного квадратного уравнения");
+            Console.WriteLine("Выполнил Шамсияров Ленар, гр. 851-82");
+            Console.WriteLine();
+
+            TEquation eq1 = new TEquation(1, -3, 2);
+            TEquation eq2 = new TEquation(-1, -2, 1);
+            TEquation eq3 = new TEquation(0, 2, -4);
+            TEquation eq4 = new TEquation(2, 5, -3);
+
+            eq1.Roots();
+            eq2.Roots();
+            eq3.Roots();
+            eq4.Roots();
+
+            Console.WriteLine();
+            Console.WriteLine("Для завершения нажмите любую клавишу на клавиатуре...");
+            Console.ReadKey();
+        }
+    }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ТиПИС ЧЕТВЕРТОЕ задание
+
+using System;
+
+using System;
+
+    class TFigure
+    {
+        public virtual double Perimeter()
+        {
+            return 0;
+        }
+        public virtual double Area()
+        {
+            return 0;
+        }
+        public virtual void Verify(double x, double y)
+        {
+            
+        }
+        public virtual (double X, double Y) GetCenter()
+        {
+            return (0, 0);
+        }
+
+        public void Report()
+        {
+            var center = GetCenter();
+
+            Console.WriteLine("Класс: " + GetType().Name);
+            Console.WriteLine("Периметр P = " + Math.Round(Perimeter(), 3));
+            Console.WriteLine("Площадь S = " + Math.Round(Area(), 3));
+            Console.WriteLine($"Центр фигуры ({Math.Round(center.X, 3)}; {Math.Round(center.Y, 3)})");
+            Console.WriteLine();
+        }
+    }
+
+    class TRectangle : TFigure
+    {
+        public double X1, Y1, X2, Y2;
+        public TRectangle(double x1_, double y1_, double x2_, double y2_)
+        {
+            X1 = x1_;
+            Y1 = y1_;
+            X2 = x2_;
+            Y2 = y2_;
+        }
+        public override double Perimeter()
+        {
+            return 2 * ((X2 - X1) + (Y2 - Y1));
+        }
+        public override double Area()
+        {
+            return (X2 - X1) * (Y2 - Y1);
+        }
+        public override void Verify(double x, double y)
+        {
+            double xmin = Math.Min(X1, X2);
+            double xmax = Math.Max(X1, X2);
+            double ymin = Math.Min(Y1, Y2);
+            double ymax = Math.Max(Y1, Y2);
+            if (x >= xmin && x <= xmax && y >= ymin && y <= ymax)
+            {
+                Console.WriteLine("Точка внутри");
+            }
+            else
+            {
+                Console.WriteLine("Точка снаружи");
+            }
+        }
+        public override (double X, double Y) GetCenter()
+        {
+            return ((X1 + X2) / 2.0, (Y1 + Y2) / 2.0);
+        }
+    }
+
+    class TTriangle : TFigure
+    {
+        public double X1, Y1, X2, Y2, X3, Y3;
+        public TTriangle(double x1_, double y1_, double x2_, double y2_, double x3_, double y3_)
+        {
+            X1 = x1_;
+            Y1 = y1_;
+            X2 = x2_;
+            Y2 = y2_;
+            X3 = x3_;
+            Y3 = y3_;
+        }
+        public double Side(double xa, double ya, double xb, double yb)
+        {
+            return Math.Sqrt((xb - xa) * (xb - xa) + (yb - ya) * (yb - ya));
+        }
+        public override double Perimeter()
+        {
+            return Side(X1, Y1, X2, Y2) + Side(X2, Y2, X3, Y3) + Side(X3, Y3, X1, Y1);
+        }
+        public override double Area()
+        {
+            return Math.Abs((X2 - X1) * (Y3 - Y1) - (X3 - X1) * (Y2 - Y1)) / 2;
+        }
+        public override void Verify(double x, double y)
+        {
+            double s1 = ((Y2 - Y3) * (x - X3) + (X3 - X2) * (y - Y3)) / ((Y2 - Y3) * (X1 - X3) + (X3 - X2) * (Y1 - Y3));
+            double s2 = ((Y3 - Y1) * (x - X3) + (X1 - X3) * (y - Y3)) / ((Y2 - Y3) * (X1 - X3) + (X3 - X2) * (Y1 - Y3));
+            double s3 = 1 - s1 - s2;
+            if (s1 >= 0 && s2 >= 0 && s3 >= 0)
+            {
+                Console.WriteLine("Точка внутри");
+            }
+            else
+            {
+                Console.WriteLine("Точка снаружи");
+            }
+        }
+        public override (double X, double Y) GetCenter()
+        {
+            return ((X1 + X2 + X3) / 3.0, (Y1 + Y2 + Y3) / 3.0);
+        }
+    }
+
+    class TCircle : TFigure
+    {
+        public double CX, CY, R;
+        public TCircle(double cx_, double cy_, double r_)
+        {
+            CX = cx_;
+            CY = cy_;
+            R = r_;
+        }
+        public override double Perimeter()
+        {
+            return 2 * Math.PI * R;
+        }
+        public override double Area()
+        {
+            return Math.PI * R * R;
+        }
+        public override void Verify(double x, double y)
+        {
+            double d = Math.Sqrt((x - CX) * (x - CX) + (y - CY) * (y - CY));
+            if (d <= R)
+            {
+                Console.WriteLine("Точка внутри");
+            }
+            else
+            {
+                Console.WriteLine("Точка снаружи");
+            }
+        }
+        public override (double X, double Y) GetCenter()
+        {
+            return (CX, CY);
+        }
+    }
+    class TRing : TCircle
+    {
+        public double R2;
+        public TRing(double cx, double cy, double r, double r2_) : base(cx, cy, r)
+        {
+            R2 = r2_;
+        }
+        public override double Perimeter()
+        {
+            return 2 * Math.PI * R + 2 * Math.PI * R2;
+        }
+        public override double Area()
+        {
+            return Math.PI * R * R - Math.PI * R2 * R2;
+        }
+        public override void Verify(double x, double y)
+        {
+            double d = Math.Sqrt((x - CX) * (x - CX) + (y - CY) * (y - CY));
+            if (d <= R && d >= R2)
+            {
+                Console.WriteLine("Точка внутри");
+            }
+            else
+            {
+                Console.WriteLine("Точка снаружи");
+            }
+        }
+    }
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine();
+            Console.WriteLine("--------------Лабораторная работа №4---------------");
+            Console.WriteLine("Разработка консольных приложений с применением ООП");
+            Console.WriteLine("Выполнил Шамсияров Ленар, гр. 851-82");
+            Console.WriteLine();
+
+            TRectangle rect = new TRectangle(0, 0, 4, 3);
+            TTriangle tri = new TTriangle(0, 0, 4, 0, 0, 3);
+            TCircle circle = new TCircle(0, 0, 5);
+            TRing ring = new TRing(0, 0, 5, 2);
+
+            rect.Report();
+            tri.Report();
+            circle.Report();
+            ring.Report();
+
+            Console.Write("Введите координаты точки (x y) через пробел: ");
+            string line = Console.ReadLine();
+            
+            if (string.IsNullOrWhiteSpace(line)) return;
+            
+            string[] parts = line.Split(' ');
+            double x = Convert.ToDouble(parts[0]);
+            double y = Convert.ToDouble(parts[1]);
+            Console.WriteLine();
+
+            Console.WriteLine("Проверка точки (" + x + "; " + y + "):");
+            Console.Write("Прямоугольник: ");
+            rect.Verify(x, y);
+            Console.Write("Треугольник:   ");
+            tri.Verify(x, y);
+            Console.Write("Круг:          ");
+            circle.Verify(x, y);
+            Console.Write("Кольцо:        ");
+            ring.Verify(x, y);
+
+            Console.WriteLine();
+            Console.WriteLine("Для завершения нажмите любую клавишу на клавиатуре...");
+            Console.ReadKey();
+        }
+    }
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+ТиПИС ПЯТОЕ задание
+
+using System;
+class TSklad
+{
+    protected int Tovar;
+    public TSklad(int tovar)
+    {
+        Tovar = tovar;
+    }
+
+    public void Move(TSklad sklad, int count)
+    {
+        if (count <= 0)
+        {
+            Console.WriteLine("Количество товара должно быть положительным.");
+            return;
+        }
+        if (count > Tovar)
+        {
+            Console.WriteLine("На складе недостаточно товара.");
+            return;
+        }
+        Tovar -= count;
+        sklad.Tovar += count;
+
+        Console.WriteLine("Перемещено {0} единиц товара.", count);
+    }
+    public virtual void Show()
+    {
+        Console.WriteLine("Количество товара: {0} единиц", Tovar);
+    }
+}
+
+
+class TShop : TSklad
+{
+    protected double Money;
+    public TShop(int tovar, double money): base(tovar)
+    {
+        Money = money;
+    }
+    public void Sale(int count, double price)
+    {
+        if (count <= 0)
+        {
+            Console.WriteLine("Количество товара должно быть положительным.");
+            return;
+        }
+        if (price <= 0)
+        {
+            Console.WriteLine("Цена должна быть положительной.");
+            return;
+        }
+        if (count > Tovar)
+        {
+            Console.WriteLine("В магазине недостаточно товара.");
+            return;
+        }
+        Tovar -= count;
+        Money += count * price;
+        Console.WriteLine("Продано {0} единиц товара по цене {1:F2} руб.", count, price);
+        Console.WriteLine("Получено денег: {0:F2} руб.", count * price);
+    }
+    public override void Show()
+    {
+        Console.WriteLine("Количество товара: {0} единиц",Tovar);
+        Console.WriteLine("Денег в магазине: {0:F2} руб.",Money);
+    }
+}
+
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine();
+        Console.WriteLine("-----Лабораторная работа №5 TSklad-----");
+        Console.WriteLine("Разработка консольных приложений с применением ООП");
+        Console.WriteLine("Выполнил Шамсияров Ленар, гр. 851-82");
+        Console.WriteLine();
+
+        TSklad sklad1 = new TSklad(100);
+        TSklad sklad2 = new TSklad(50);
+
+        TShop shop1 = new TShop(30, 10000);
+        TShop shop2 = new TShop(20, 15000);
+
+        Console.WriteLine();
+        Console.WriteLine("НАЧАЛЬНОЕ СОСТОЯНИЕ");
+        Console.WriteLine("----------------------------------------");
+
+        Console.WriteLine("\nСклад №1:");
+        sklad1.Show();
+
+        Console.WriteLine("\nСклад №2:");
+        sklad2.Show();
+
+        Console.WriteLine("\nМагазин №1:");
+        shop1.Show();
+
+        Console.WriteLine("\nМагазин №2:");
+        shop2.Show();
+
+        Console.WriteLine();
+        Console.WriteLine("ПЕРЕМЕЩЕНИЕ ТОВАРА");
+        Console.WriteLine("----------------------------------------");
+
+        Console.WriteLine("\nПеремещение со склада №1 на склад №2:");
+        sklad1.Move(sklad2, 20);
+
+        Console.WriteLine("\nПеремещение со склада №2 в магазин №1:");
+        sklad2.Move(shop1, 15);
+
+        Console.WriteLine("\nПеремещение со склада №1 в магазин №2:");
+        sklad1.Move(shop2, 10);
+
+        Console.WriteLine();
+        Console.WriteLine("СОСТОЯНИЕ ПОСЛЕ ПЕРЕМЕЩЕНИЯ");
+        Console.WriteLine("----------------------------------------");
+
+        Console.WriteLine("\nСклад №1:");
+        sklad1.Show();
+
+        Console.WriteLine("\nСклад №2:");
+        sklad2.Show();
+
+        Console.WriteLine("\nМагазин №1:");
+        shop1.Show();
+
+        Console.WriteLine("\nМагазин №2:");
+        shop2.Show();
+
+        Console.WriteLine();
+        Console.WriteLine("ПРОДАЖА ТОВАРА");
+        Console.WriteLine("----------------------------------------");
+
+        Console.WriteLine("\nМагазин №1:");
+        shop1.Sale(10, 500);
+
+        Console.WriteLine("\nМагазин №2:");
+        shop2.Sale(5, 700);
+
+        Console.WriteLine();
+        Console.WriteLine("ИТОГОВОЕ СОСТОЯНИЕ");
+        Console.WriteLine("----------------------------------------");
+
+        Console.WriteLine("\nСклад №1:");
+        sklad1.Show();
+
+        Console.WriteLine("\nСклад №2:");
+        sklad2.Show();
+
+        Console.WriteLine("\nМагазин №1:");
+        shop1.Show();
+
+        Console.WriteLine("\nМагазин №2:");
+        shop2.Show();
+
+        Console.WriteLine();
+        Console.WriteLine("Для завершения программы нажмите любую клавишу...");
+        Console.ReadLine();
+    }
+}
+в пятом задании метод репорт не абстрактный! 
+
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+КОД ПРОХОРА
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine("Лабораторная работа №3 ТИПИС Фигуры");
+        Console.WriteLine("Выполнил: Яценко Прохор гр.851-82");
+        Console.WriteLine("********************************************************");
+        Console.WriteLine("");
+
+        Rectangle rectangle = new Rectangle(0, 0, 6, 4);
+        rectangle.Report();
+        Console.Write("Введите координаты точки проверки (x,y): ");
+        string[] p = Console.ReadLine().Split(',');
+        rectangle.Check(double.Parse(p[0]), double.Parse(p[1]));
+
+        Console.WriteLine("********************************************************");
+        Console.WriteLine("");
+
+        Triangle triangle = new Triangle(0, 0, 4, 0, 0, 3);
+        triangle.Report();
+        Console.Write("Введите координаты точки проверки (x,y): ");
+        p = Console.ReadLine().Split(',');
+        triangle.Check(double.Parse(p[0]), double.Parse(p[1]));
+
+        Console.WriteLine("********************************************************");
+        Console.WriteLine("");
+
+        Circle circle = new Circle(0, 0, 5);
+        circle.Report();
+        Console.Write("Введите координаты точки проверки (x,y): ");
+        p = Console.ReadLine().Split(',');
+        circle.Check(double.Parse(p[0]), double.Parse(p[1]));
+
+        Console.WriteLine("********************************************************");
+        Console.WriteLine("");
+
+        Ring ring = new Ring(0, 0, 10, 6);
+        ring.Report();
+        Console.Write("Введите координаты точки проверки (x,y): ");
+        p = Console.ReadLine().Split(',');
+        ring.Check(double.Parse(p[0]), double.Parse(p[1]));
+
+        Console.WriteLine("********************************************************");
+
+        Console.ReadLine();
+    }
+}
+
+
+class Figure
+{
+    public virtual double Perimeter() => 0;
+
+    public virtual double Area() => 0;
+
+    public virtual bool Verify(double x, double y) => false;
+
+    public virtual void Parameters() { }
+
+    public virtual string Name() => "Фигура";
+
+    public string GetClassName()
+    {
+        return GetType().Name;
+    }
+
+    public void Report()
+    {
+        Console.WriteLine("Фигура: {0}", Name());
+        Console.WriteLine("Класс: {0}", GetClassName());
+
+        Parameters();
+
+        Console.WriteLine("Периметр: P = {0:F2}", Perimeter());
+        Console.WriteLine("Площадь: S = {0:F2}", Area());
+    }
+
+    public void Check(double x, double y)
+    {
+        Console.WriteLine(
+            Verify(x, y)
+            ? "Точка ({0}; {1}) находится внутри фигуры"
+            : "Точка ({0}; {1}) находится снаружи фигуры",
+            x, y);
+    }
+}
+
+
+class Rectangle : Figure
+{
+    double x, y, w, h;
+
+    public Rectangle(double x_, double y_, double w_, double h_)
+    {
+        x = x_;
+        y = y_;
+        w = w_;
+        h = h_;
+    }
+
+    public override string Name() => "Прямоугольник";
+
+    public override double Perimeter()
+    {
+        return 2 * (w + h);
+    }
+
+    public override double Area()
+    {
+        return w * h;
+    }
+
+    public override bool Verify(double a, double b)
+    {
+        return
+            a >= x &&
+            a <= x + w &&
+            b >= y &&
+            b <= y + h;
+    }
+
+    public override void Parameters()
+    {
+        Console.WriteLine(
+            "Вершины: A({0}; {1}), B({2}; {1}), C({2}; {3}), D({0}; {3})",
+            x, y, x + w, y + h);
+    }
+}
+
+
+class Triangle : Figure
+{
+    double x1, y1, x2, y2, x3, y3;
+
+    public Triangle(
+        double a, double b,
+        double c, double d,
+        double e, double f)
+    {
+        x1 = a;
+        y1 = b;
+
+        x2 = c;
+        y2 = d;
+
+        x3 = e;
+        y3 = f;
+    }
+
+    public override string Name() => "Треугольник";
+
+    double Side(double a, double b, double c, double d)
+    {
+        return Math.Sqrt(
+            (c - a) * (c - a) +
+            (d - b) * (d - b));
+    }
+
+    public override double Perimeter()
+    {
+        return
+            Side(x1, y1, x2, y2) +
+            Side(x2, y2, x3, y3) +
+            Side(x3, y3, x1, y1);
+    }
+
+    public override double Area()
+    {
+        return Math.Abs(
+            x1 * (y2 - y3) +
+            x2 * (y3 - y1) +
+            x3 * (y1 - y2)) / 2;
+    }
+
+    public override bool Verify(double x, double y)
+    {
+        double a = Area();
+
+        double a1 = Math.Abs(
+            x * (y2 - y3) +
+            x2 * (y3 - y) +
+            x3 * (y - y2)) / 2;
+
+        double a2 = Math.Abs(
+            x1 * (y - y3) +
+            x * (y3 - y1) +
+            x3 * (y1 - y)) / 2;
+
+        double a3 = Math.Abs(
+            x1 * (y2 - y) +
+            x2 * (y - y1) +
+            x * (y1 - y2)) / 2;
+
+        return Math.Abs(a - a1 - a2 - a3) < 0.000001;
+    }
+
+    public override void Parameters()
+    {
+        Console.WriteLine(
+            "Вершины: A({0}; {1}), B({2}; {3}), C({4}; {5})",
+            x1, y1, x2, y2, x3, y3);
+    }
+}
+
+
+class Circle : Figure
+{
+    protected double x, y, R;
+
+    public Circle(double x_, double y_, double R_)
+    {
+        x = x_;
+        y = y_;
+        R = R_;
+    }
+
+    public override string Name() => "Круг";
+
+    public override double Perimeter()
+    {
+        return 2 * Math.PI * R;
+    }
+
+    public override double Area()
+    {
+        return Math.PI * R * R;
+    }
+
+    public override bool Verify(double a, double b)
+    {
+        return
+            (a - x) * (a - x) +
+            (b - y) * (b - y)
+            <= R * R;
+    }
+
+    public override void Parameters()
+    {
+        Console.WriteLine(
+            "Центр: O({0}; {1}), Радиус: R = {2:F2}",
+            x, y, R);
+    }
+}
+
+
+class Ring : Circle
+{
+    double r;
+
+    public Ring(double x, double y, double R, double r_)
+        : base(x, y, R)
+    {
+        r = r_;
+    }
+
+    public override string Name() => "Кольцо";
+
+    public override double Perimeter()
+    {
+        return 2 * Math.PI * (R + r);
+    }
+
+    public override double Area()
+    {
+        return Math.PI * (R * R - r * r);
+    }
+
+    public override bool Verify(double a, double b)
+    {
+        double d = Math.Sqrt(
+            (a - x) * (a - x) +
+            (b - y) * (b - y));
+
+        return d >= r && d <= R;
+    }
+
+    public override void Parameters()
+    {
+        Console.WriteLine(
+            "Центр: O({0}; {1}), Внешний радиус: R = {2:F2}, Внутренний радиус: r = {3:F2}",
+            x, y, R, r);
+    }
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ЗАДАНЕ класс TFigure
+
+using System;
+class Figure
+{
+    public virtual double Perimeter() => 0;
+    public virtual double Area() => 0;
+    public virtual bool Verify(double x, double y) => false;
+    public virtual void Parameters() { }
+    public virtual string Name() => "Фигура";
+    public string GetClassName()
+    {
+        return GetType().Name;
+    }
+    public void Report()
+    {
+        Console.WriteLine($"Фигура: {Name()}");
+        Console.WriteLine($"Класс: {GetClassName()}");
+        Parameters();
+        Console.WriteLine($"Периметр: P = {Perimeter()}");
+        Console.WriteLine($"Площадь: S = {Area()}");
+    }
+    public void Check(double x, double y)
+    {
+        Console.WriteLine(Verify(x, y)? "Точка ({0}; {1}) внутри фигуры": "Точка ({0}; {1}) снаружи фигуры", x, y);
+    }
+}
+class Pentagon : Figure
+{
+    double x1, y1, x2, y2, x3, y3, x4, y4, x5, y5;
+
+    public Pentagon( double a, double b, double c, double d, double e, double f, double g, double h, double i, double j)
+    {
+        x1 = a; y1 = b; x2 = c; y2 = d; x3 = e; y3 = f;x4 = g; y4 = h; x5 = i; y5 = j;
+    }
+
+    public override string Name() => "Пятиугольник";
+
+    double Side(double a, double b, double c, double d)
+    {
+        return Math.Sqrt((c - a) * (c - a) + (d - b) * (d - b));
+    }
+
+    public override double Perimeter()
+    {
+        return Side(x1, y1, x2, y2) + Side(x2, y2, x3, y3) + Side(x3, y3, x4, y4) + Side(x4, y4, x5, y5) + Side(x5, y5, x1, y1);
+    }
+
+    public override double Area()
+    {
+        return Math.Abs(x1 * y2 - x2 * y1 + x2 * y3 - x3 * y2 + x3 * y4 - x4 * y3 + x4 * y5 - x5 * y4 + x5 * y1 - x1 * y5) / 2;
+    }
+
+    public override bool Verify(double x, double y)
+    {
+        double[] px = { x1, x2, x3, x4, x5 };
+        double[] py = { y1, y2, y3, y4, y5 };
+
+        bool inside = false;
+
+        for (int i = 0, j = 4; i < 5; j = i++)
+        {
+            if ((py[i] > y) != (py[j] > y) && x < (px[j] - px[i]) * (y - py[i]) / (py[j] - py[i]) + px[i])
+            {
+                inside = !inside;
+            }
+        }
+
+        return inside;
+    }
+
+    public override void Parameters()
+    {
+        Console.WriteLine("Вершины: A({0}; {1}), B({2}; {3}), C({4}; {5}), D({6}; {7}), E({8}; {9})", x1, y1, x2, y2, x3, y3, x4, y4, x5, y5);
+    }
+}
+class Rectangle : Figure
+{
+    double x, y, w, h;
+    public Rectangle(double x_, double y_, double w_, double h_)
+    {
+        x = x_;
+        y = y_;
+        w = w_;
+        h = h_;
+    }
+    public override string Name() => "Прямоугольник";
+    public override double Perimeter()
+    {
+        return 2 * (w + h);
+    }
+    public override double Area()
+    {
+        return w * h;
+    }
+    public override bool Verify(double a, double b)
+    {
+        return a >= x && a <= x + w && b >= y && b <= y + h;
+    }
+    public override void Parameters()
+    {
+        Console.WriteLine("Вершины: A({0}; {1}), B({2}; {1}), C({2}; {3}), D({0}; {3})", x, y, x + w, y + h);
+    }
+}
+class Triangle : Figure
+{
+    double x1, y1, x2, y2, x3, y3;
+    public Triangle(double a, double b,double c, double d, double e, double f)
+    {
+        x1 = a;
+        y1 = b;
+        x2 = c;
+        y2 = d;
+        x3 = e;
+        y3 = f;
+    }
+    public override string Name() => "Треугольник";
+    double Side(double a, double b, double c, double d)
+    {
+        return Math.Sqrt((c - a) * (c - a) + (d - b) * (d - b));
+    }
+
+    public override double Perimeter()
+    {
+        return Side(x1, y1, x2, y2) + Side(x2, y2, x3, y3) + Side(x3, y3, x1, y1);
+    }
+    public override double Area()
+    {
+        return Math.Abs(x1 * (y2 - y3) + x2 * (y3 - y1) + x3 * (y1 - y2)) / 2;
+    }
+    public override bool Verify(double x, double y)
+    {
+        double a = Area();
+        double a1 = Math.Abs(x * (y2 - y3) + x2 * (y3 - y) + x3 * (y - y2)) / 2;
+        double a2 = Math.Abs(x1 * (y - y3) + x * (y3 - y1) + x3 * (y1 - y)) / 2;
+        double a3 = Math.Abs(x1 * (y2 - y) + x2 * (y - y1) + x * (y1 - y2)) / 2;
+        return Math.Abs(a - a1 - a2 - a3) < 0.000001;
+    }
+    public override void Parameters()
+    {
+        Console.WriteLine("Вершины: A({0}; {1}), B({2}; {3}), C({4}; {5})", x1, y1, x2, y2, x3, y3);
+    }
+}
+class Circle : Figure
+{
+    protected double x, y, R;
+    public Circle(double x_, double y_, double R_)
+    {
+        x = x_;
+        y = y_;
+        R = R_;
+    }
+    public override string Name() => "Круг";
+    public override double Perimeter()
+    {
+        return 2 * Math.PI * R;
+    }
+    public override double Area()
+    {
+        return Math.PI * R * R;
+    }
+    public override bool Verify(double a, double b)
+    {
+        return (a - x) * (a - x) + (b - y) * (b - y) <= R * R;
+    }
+    public override void Parameters()
+    {
+        Console.WriteLine("Центр: O({0}; {1}), Радиус: R = {2:F2}", x, y, R);
+    }
+}
+class Ring : Circle
+{
+    double r;
+    public Ring(double x, double y, double R, double r_): base(x, y, R)
+    {
+        r = r_;
+    }
+    public override string Name() => "Кольцо";
+    public override double Perimeter()
+    {
+        return 2 * Math.PI * (R + r);
+    }
+    public override double Area()
+    {
+        return Math.PI * (R * R - r * r);
+    }
+    public override bool Verify(double a, double b)
+    {
+        double d = Math.Sqrt((a - x) * (a - x) + (b - y) * (b - y));
+        return d >= r && d <= R;
+    }
+    public override void Parameters()
+    {
+        Console.WriteLine("Центр: O({0}; {1}), Внешний радиус: R = {2:F2}, Внутренний радиус: r = {3:F2}", x, y, R, r);
+    }
+}
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine();
+        Console.WriteLine("-------Лабораторная работа №3 ТИПИС Фигуры-------");
+        Console.WriteLine("       Выполнил: Шамсияров Ленар гр.851-82");
+        Console.WriteLine("********************************************************");
+        Console.WriteLine("");
+
+        Rectangle rectangle = new Rectangle(0, 0, 6, 4);
+        rectangle.Report();
+        Console.Write("Введите координаты точки проверки (x,y): ");
+        string[] p = Console.ReadLine().Split(',');
+        rectangle.Check(double.Parse(p[0]), double.Parse(p[1]));
+        Console.WriteLine("");
+
+        Console.WriteLine("");
+        Pentagon pentagon = new Pentagon(0, 0, 4, 0, 5, 3, 2, 5, -1, 3);
+        pentagon.Report();
+        Console.Write("Введите координаты точки проверки (x,y): ");
+        string[] p1 = Console.ReadLine().Split(',');
+        pentagon.Check(double.Parse(p1[0]), double.Parse(p1[1]));
+        Console.WriteLine();
+
+        Triangle triangle = new Triangle(0, 0, 4, 0, 0, 3);
+        triangle.Report();
+        Console.Write("Введите координаты точки проверки (x,y): ");
+        p = Console.ReadLine().Split(',');
+        triangle.Check(double.Parse(p[0]), double.Parse(p[1]));
+        Console.WriteLine("");
+
+        Circle circle = new Circle(0, 0, 5);
+        circle.Report();
+        Console.Write("Введите координаты точки проверки (x,y): ");
+        p = Console.ReadLine().Split(',');
+        circle.Check(double.Parse(p[0]), double.Parse(p[1]));
+        Console.WriteLine("");
+
+        Ring ring = new Ring(0, 0, 10, 6);
+        ring.Report();
+        Console.Write("Введите координаты точки проверки (x,y): ");
+        p = Console.ReadLine().Split(',');
+        ring.Check(double.Parse(p[0]), double.Parse(p[1]));
+
+        Console.ReadLine();
+        Console.WriteLine("Для завершения программы нажмите любую клавишу...");
+        Console.ReadLine();
+    }
+}
+
+
+ТиПИС, со складам если вдруг скажет что программа не должна завершаться сразу после ввода нуля
+
+using System;
+
+class Sklad
+{
+    protected int Product;
+    public Sklad(int product)
+    {
+        Product = product;
+    }
+    public void Move(Sklad sklad)
+    {
+        Console.WriteLine("Введите количество товара для перемещения:");
+        int count = Convert.ToInt32(Console.ReadLine());
+
+        if (count <= 0)
+        {
+            Console.WriteLine("Количество товара должно быть больше нуля.");
+            return;
+        }
+        if (count > Product)
+        {
+            Console.WriteLine("На складе недостаточно товара.");
+            return;
+        }
+        Product = Product-count;
+        sklad.Product = sklad.Product+count;
+        Console.WriteLine($"Перемещено {count} ед. товара.");
+    }
+    public void Report()
+    {
+        Console.WriteLine($"Количество товара: {Product} ед.");
+    }
+}
+
+
+class Shop : Sklad
+{
+    private double Money;
+    public Shop(int count, double money)
+    {
+        Product = count;
+        Money = money;
+    }
+    public void Sale()
+    {
+        Console.WriteLine("Введите количество товара для продажи:");
+        int count = Convert.ToInt32(Console.ReadLine());
+        
+        Console.WriteLine("Введите цену за единицу товара:");
+        double price = Convert.ToDouble(Console.ReadLine());
+        if (count <= 0)
+        {
+            Console.WriteLine("Количество товара должно быть больше нуля.");
+            return;
+        }
+        if (price <= 0)
+        {
+            Console.WriteLine("Цена должна быть больше нуля.");
+            return;
+        }
+
+        if (count > Product)
+        {
+            Console.WriteLine("Недостаточно товара для продажи.");
+            return;
+        }
+
+        Product = Product - count;
+        Money = Money + count * price;
+
+        Console.WriteLine($"Продано товара: {count} ед.");
+        Console.WriteLine($"Получено денег: {count * price} руб.");
+    }
+
+    public void ReportShop()
+    {
+        Console.WriteLine($"Количество товара: {Product} ед.");
+        Console.WriteLine($"Деньги: {Money} руб.");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Sklad sklad1 = new Sklad(100);
+        Sklad sklad2 = new Sklad(50);
+
+        Shop shop1 = new Shop(30, 1000);
+        Shop shop2 = new Shop(20, 1500);
+
+        Console.WriteLine("========================================");
+        Console.WriteLine("         НАЧАЛЬНОЕ СОСТОЯНИЕ");
+        Console.WriteLine("========================================");
+
+        Console.WriteLine("\nСклад 1:");
+        sklad1.Report();
+
+        Console.WriteLine("\nСклад 2:");
+        sklad2.Report();
+
+        Console.WriteLine("\nМагазин 1:");
+        shop1.ReportShop();
+
+        Console.WriteLine("\nМагазин 2:");
+        shop2.ReportShop();
+
+        Console.WriteLine("\n========================================");
+        Console.WriteLine("          ПЕРЕМЕЩЕНИЕ ТОВАРОВ");
+        Console.WriteLine("========================================");
+
+        Console.WriteLine("\nСо склада 1 на склад 2:");
+        sklad1.Move(sklad2);
+
+        Console.WriteLine("\nСо склада 1 в магазин 1:");
+        sklad1.Move(shop1);
+
+        Console.WriteLine("\nСо склада 2 в магазин 2:");
+        sklad2.Move(shop2);
+
+        Console.WriteLine("\n========================================");
+        Console.WriteLine("             ПРОДАЖА ТОВАРОВ");
+        Console.WriteLine("========================================");
+
+        Console.WriteLine("\nПродажа в магазине 1:");
+        shop1.Sale();
+
+        Console.WriteLine("\nПродажа в магазине 2:");
+        shop2.Sale();
+
+        Console.WriteLine("\n========================================");
+        Console.WriteLine("          ИТОГОВОЕ СОСТОЯНИЕ");
+        Console.WriteLine("========================================");
+
+        Console.WriteLine("\nСклад 1:");
+        sklad1.Report();
+
+        Console.WriteLine("\nСклад 2:");
+        sklad2.Report();
+
+        Console.WriteLine("\nМагазин 1:");
+        shop1.ReportShop();
+
+        Console.WriteLine("\nМагазин 2:");
+        shop2.ReportShop();
+
+        Console.WriteLine("\n========================================");
+        Console.WriteLine("Нажмите любую клавишу для выхода...");
+        Console.ReadKey();
+    }
+}
