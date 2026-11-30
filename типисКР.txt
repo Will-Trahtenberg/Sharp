@@ -167,17 +167,371 @@ class Program
 ///////////////////////////////////////////////////////////////////
 Задание 4
 
+using System;
+class Program
+{
+    class Rectangle
+    {
+        public double height;
+        public double length;
+        public double x0;
+        public double y0;
+
+        public void Calculation()
+        {
+            Console.WriteLine("Введите высоту и длину прямоугольника через пробел:");
+            string[] paramsRec = Console.ReadLine().Split(' ');
+            height = Convert.ToDouble(paramsRec[0]);
+            length = Convert.ToDouble(paramsRec[1]);
+
+            Console.WriteLine("Введите координату x и y через пробел:");
+            string[] coordinate = Console.ReadLine().Split(' ');
+
+            x0 = Convert.ToDouble(coordinate[0]);
+            y0 = Convert.ToDouble(coordinate[1]);
+
+            double radius = Math.Min(height, length) / 2.0;
+            double perimeter = 2 * Math.PI * radius;
+
+            Console.WriteLine();
+            Console.WriteLine($"Радиус наибольшего круга: {radius:F2}");
+            Console.WriteLine($"Периметр круга: {perimeter:F2}");
+            Console.WriteLine($"Координаты центра круга: ({x0:F2}; {y0:F2})");
+        }
+    }
+
+    static void Main()
+    {
+        Rectangle rectangle = new Rectangle();
+        rectangle.Calculation();
+    }
+}
+
 ///////////////////////////////////////////////////////////////////
 Задание 5
+
+using System;
+
+class Program
+{
+    class Aquarium
+    {
+        public double v;
+
+        public void Calculation(double k)
+        {
+            Console.WriteLine("Введите объем аквариума: V = ");
+            v = Convert.ToDouble(Console.ReadLine());
+
+            k = v / k;
+
+            Console.WriteLine($"Максимальное количество рыбок: {k:F3}");
+        }
+    }
+
+    static void Main()
+    {
+        Aquarium aquarium = new Aquarium();
+
+        Console.WriteLine("Введите количество литров на одну рыбку: k =");
+        double k = Convert.ToDouble(Console.ReadLine());
+
+        aquarium.Calculation(k);
+    }
+}
+
 
 ///////////////////////////////////////////////////////////////////
 Задание 6
 
-///////////////////////////////////////////////////////////////////
-Задание 7
+using System;
+
+class Program
+{
+    class Triangle
+    {
+        public double basis, height;
+
+        public double Calculation()
+        {
+            return basis * height / 2;
+        }
+    }
+
+    static void Main()
+    {
+        Triangle triangle1 = new Triangle();
+        Triangle triangle2 = new Triangle();
+
+        Console.WriteLine("Введите основание первого треугольника:");
+        triangle1.basis = Convert.ToDouble(Console.ReadLine());
+
+        Console.WriteLine("Введите высоту первого треугольника:");
+        triangle1.height = Convert.ToDouble(Console.ReadLine());
+
+        Console.WriteLine("Введите основание второго треугольника:");
+        triangle2.basis = Convert.ToDouble(Console.ReadLine());
+
+        Console.WriteLine("Введите высоту второго треугольника:");
+        triangle2.height = Convert.ToDouble(Console.ReadLine());
+
+        double sum = triangle1.Calculation() + triangle2.Calculation();
+
+        Console.WriteLine($"Сумма площадей треугольников: S = {sum:F2}");
+    }
+}
 
 ///////////////////////////////////////////////////////////////////
+Задание 7
+using System;
+
+class Program
+{
+    class Triangle
+    {
+        public double a, b;
+        public double Calculation()
+        {
+            double c = Math.Sqrt(a * a + b * b);
+            return a + b + c;
+        }
+    }
+
+    static void Main()
+    {
+        Triangle triangle1 = new Triangle();
+        Triangle triangle2 = new Triangle();
+        Triangle triangle3 = new Triangle();
+
+        Console.WriteLine("Введите катеты первого треугольника:");
+        triangle1.a = Convert.ToDouble(Console.ReadLine());
+        triangle1.b = Convert.ToDouble(Console.ReadLine());
+
+        Console.WriteLine("Введите катеты второго треугольника:");
+        triangle2.a = Convert.ToDouble(Console.ReadLine());
+        triangle2.b = Convert.ToDouble(Console.ReadLine());
+
+        Console.WriteLine("Введите катеты третьего треугольника:");
+        triangle3.a = Convert.ToDouble(Console.ReadLine());
+        triangle3.b = Convert.ToDouble(Console.ReadLine());
+
+
+        double sum = triangle1.Calculation() + triangle2.Calculation() + triangle3.Calculation();
+
+        Console.WriteLine($"Сумма периметра трех треугольников: S = {sum:F2}");
+    }
+}
+///////////////////////////////////////////////////////////////////
 Задание 8
+using System;
+class Program
+{
+    class Numbers
+    {
+        public int n;
+
+        public void Calculation()
+        {
+            Console.WriteLine("Введите n:");
+            n = Convert.ToInt32(Console.ReadLine());
+
+            Console.WriteLine("Введите k (k < n):");
+            int k = Convert.ToInt32(Console.ReadLine());
+
+            Console.WriteLine("Введите t:");
+            int t = Convert.ToInt32(Console.ReadLine());
+
+            Random random = new Random();
+            int sum = 0;
+
+            Console.WriteLine("Слагаемые:");
+
+            while (sum < t)
+            {
+                int number = random.Next(0, n + 1);
+
+                if (number < k)
+                {
+                    Console.Write(number + " + ");
+                    sum += number;
+                }
+            }
+            Console.WriteLine($"\nСумма: {sum}");
+        }
+    }
+    static void Main()
+    {
+        Numbers numbers = new Numbers();
+        numbers.Calculation();
+    }
+}
 
 ///////////////////////////////////////////////////////////////////
 Задание 9
+
+using System;
+class Program
+{
+    class Rectangle
+    {
+        public double l;
+
+        public void Calculation()
+        {
+            Console.Write("Введите длину проволоки L = ");
+            l = Convert.ToDouble(Console.ReadLine());
+
+            double side = l / 4;
+            double area = side * side;
+
+            Console.WriteLine($"Сторона участка: L= {side:F3}");
+            Console.WriteLine($"Площадь участка: S = {area:F3}");
+        }
+    }
+    static void Main()
+    {
+        Rectangle rectangle = new Rectangle();
+        rectangle.Calculation();
+    }
+}
+
+///////////////////////////////////////////////////////////////////
+задание 10
+using System;
+
+class Program
+{
+    class geron
+    {
+        public int a;
+
+        public void Calculation()
+        {
+            Console.WriteLine("Введите целое число a > 0:");
+            a = Convert.ToInt32(Console.ReadLine());
+
+            double x = a;
+
+            while (Math.Abs(x * x - a) > 0.000001)
+            {
+                x = (x + a / x) / 2.0;
+            }
+
+            Console.WriteLine($"Приближенное значение корня: {x:F6}");
+        }
+    }
+    static void Main()
+    {
+        geron number = new geron();
+        number.Calculation();
+    }
+}
+
+///////////////////////////////////////////////////////////////////
+задание 11
+
+using System;
+
+class Program
+{
+    class travel
+    {
+        public double s;
+
+        public void Calculation(double v)
+        {
+            double t1 = s / v;
+            Console.WriteLine($"Время пути из пункта А в пункт В: t = {t1:F3}");
+
+            double t2 = (s / v) * 2;
+            Console.WriteLine($"Время пути пункта А в пункт В и обратно: t = {t2:F3}");
+        }
+    }
+
+    static void Main()
+    {
+        travel travel = new travel();
+
+        Console.Write($"Введите расстояние между пунктами А и В: s = ");
+        travel.s = Convert.ToDouble(Console.ReadLine());
+
+        travel.Calculation(3.57);
+    }
+}
+
+///////////////////////////////////////////////////////////////////
+задание 12
+using System;
+
+class Program
+{
+    class zabor
+    {
+        public double length, height;
+
+        public void Calculation(double v, double k)
+        {   
+            double paint = (length * height * 2 * k) / v;
+            Console.Write($"Количество банок краски: N = {paint:F3}");
+        }
+    }
+
+    static void Main()
+    {
+        zabor zabor1 = new zabor();
+
+        Console.Write($"Введите длину забора: ");
+        zabor1.length = Convert.ToDouble(Console.ReadLine());
+
+        Console.Write($"Введите высоту забора: ");
+        zabor1.height = Convert.ToDouble(Console.ReadLine());
+
+        zabor1.Calculation(45, 12);
+    }
+}
+///////////////////////////////////////////////////////////////////
+задание 13
+using System;
+
+class Program
+{
+    class Numbers
+    {
+        public int n;
+        public void Calculation(int m)
+        {
+            Random random = new Random();
+            int sum = 0;
+            int count = 0;
+
+            Console.WriteLine("Слагаемые:");
+
+            for (int i = 0; i < n; i++)
+            {
+                int number = random.Next(0, m + 1);
+                if (number % 2 == 0)
+                {
+                    Console.Write(number + " ");
+                    sum += number;
+                    count++;
+                }
+            }
+            Console.WriteLine();
+            Console.WriteLine($"Количество слагаемых: {count}");
+            Console.WriteLine($"Сумма: {sum}");
+        }
+    }
+
+    static void Main()
+    {
+        Numbers numbers = new Numbers();
+
+        Console.Write("Введите количество случайных чисел n: ");
+        numbers.n = Convert.ToInt32(Console.ReadLine());
+
+        Console.Write("Введите верхнюю границу m: ");
+        int m = Convert.ToInt32(Console.ReadLine());
+
+        numbers.Calculation(m);
+    }
+}
