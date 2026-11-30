@@ -48,6 +48,9 @@ class Program
     }
     static void Main()
     {
+        Console.WriteLine();
+        Console.WriteLine("Контрольная работа по ТиПИС билет №, выполнил Шамсияров Ленар");
+        Console.WriteLine("-----------------------------------------------------");
         Mdop equation = new Mdop();
         equation.Calculation();
     }
@@ -117,6 +120,9 @@ class Program
 
     static void Main()
     {
+        Console.WriteLine();
+        Console.WriteLine("Контрольная работа по ТиПИС билет №, выполнил Шамсияров Ленар");
+        Console.WriteLine("-----------------------------------------------------");
         Kramer equation = new Kramer();
         equation.Calculation();
 
@@ -152,6 +158,9 @@ class Program
 
     static void Main()
     {
+        Console.WriteLine();
+        Console.WriteLine("Контрольная работа по ТиПИС билет №, выполнил Шамсияров Ленар");
+        Console.WriteLine("-----------------------------------------------------");
         Plant flower = new Plant();
 
         Console.Write("Введите разницу в стоимости m: ");
@@ -202,6 +211,9 @@ class Program
 
     static void Main()
     {
+        Console.WriteLine();
+        Console.WriteLine("Контрольная работа по ТиПИС билет №, выполнил Шамсияров Ленар");
+        Console.WriteLine("-----------------------------------------------------");
         Rectangle rectangle = new Rectangle();
         rectangle.Calculation();
     }
@@ -216,30 +228,28 @@ class Program
 {
     class Aquarium
     {
-        public double v;
+        public int v;
 
-        public void Calculation(double k)
+        public void Calculation(int k)
         {
-            Console.WriteLine("Введите объем аквариума: V = ");
-            v = Convert.ToDouble(Console.ReadLine());
-
             k = v / k;
-
-            Console.WriteLine($"Максимальное количество рыбок: {k:F3}");
+            Console.WriteLine($"Максимальное количество рыбок в аквариуме составит: {k} шт.");
         }
     }
 
     static void Main()
     {
+        Console.WriteLine();
+        Console.WriteLine("Контрольная работа по ТиПИС билет №, выполнил Шамсияров Ленар");
+        Console.WriteLine("-----------------------------------------------------");
         Aquarium aquarium = new Aquarium();
 
-        Console.WriteLine("Введите количество литров на одну рыбку: k =");
-        double k = Convert.ToDouble(Console.ReadLine());
+        Console.Write("Введите объем аквариума: v = ");
+        aquarium.v = Convert.ToInt32(Console.ReadLine());
 
-        aquarium.Calculation(k);
+        aquarium.Calculation(3);
     }
 }
-
 
 ///////////////////////////////////////////////////////////////////
 Задание 6
@@ -260,6 +270,9 @@ class Program
 
     static void Main()
     {
+        Console.WriteLine();
+        Console.WriteLine("Контрольная работа по ТиПИС билет №, выполнил Шамсияров Ленар");
+        Console.WriteLine("-----------------------------------------------------");
         Triangle triangle1 = new Triangle();
         Triangle triangle2 = new Triangle();
 
@@ -299,6 +312,9 @@ class Program
 
     static void Main()
     {
+        Console.WriteLine();
+        Console.WriteLine("Контрольная работа по ТиПИС билет №, выполнил Шамсияров Ленар");
+        Console.WriteLine("-----------------------------------------------------");
         Triangle triangle1 = new Triangle();
         Triangle triangle2 = new Triangle();
         Triangle triangle3 = new Triangle();
@@ -361,6 +377,9 @@ class Program
     }
     static void Main()
     {
+        Console.WriteLine();
+        Console.WriteLine("Контрольная работа по ТиПИС билет №, выполнил Шамсияров Ленар");
+        Console.WriteLine("-----------------------------------------------------");
         Numbers numbers = new Numbers();
         numbers.Calculation();
     }
@@ -390,6 +409,9 @@ class Program
     }
     static void Main()
     {
+        Console.WriteLine();
+        Console.WriteLine("Контрольная работа по ТиПИС билет №, выполнил Шамсияров Ленар");
+        Console.WriteLine("-----------------------------------------------------");
         Rectangle rectangle = new Rectangle();
         rectangle.Calculation();
     }
@@ -422,6 +444,9 @@ class Program
     }
     static void Main()
     {
+        Console.WriteLine();
+        Console.WriteLine("Контрольная работа по ТиПИС билет №, выполнил Шамсияров Ленар");
+        Console.WriteLine("-----------------------------------------------------");
         geron number = new geron();
         number.Calculation();
     }
@@ -450,6 +475,9 @@ class Program
 
     static void Main()
     {
+        Console.WriteLine();
+        Console.WriteLine("Контрольная работа по ТиПИС билет №, выполнил Шамсияров Ленар");
+        Console.WriteLine("-----------------------------------------------------");
         travel travel = new travel();
 
         Console.Write($"Введите расстояние между пунктами А и В: s = ");
@@ -478,6 +506,9 @@ class Program
 
     static void Main()
     {
+        Console.WriteLine();
+        Console.WriteLine("Контрольная работа по ТиПИС билет №, выполнил Шамсияров Ленар");
+        Console.WriteLine("-----------------------------------------------------");
         zabor zabor1 = new zabor();
 
         Console.Write($"Введите длину забора: ");
@@ -524,6 +555,9 @@ class Program
 
     static void Main()
     {
+        Console.WriteLine();
+        Console.WriteLine("Контрольная работа по ТиПИС билет №, выполнил Шамсияров Ленар");
+        Console.WriteLine("-----------------------------------------------------");
         Numbers numbers = new Numbers();
 
         Console.Write("Введите количество случайных чисел n: ");
@@ -535,3 +569,174 @@ class Program
         numbers.Calculation(m);
     }
 }
+
+///////////////////////////////////////////////////////////////////
+задание 14
+
+using System;
+
+class Program
+{
+    class Distance
+    {
+        public double s;
+        public void Calculation(double tmin, double t, double tmax)
+        {
+            double v = s / t;
+            double vmax = s / tmin;
+            double vmin = s / tmax;
+
+            Console.WriteLine($"Скорость должна быть больше: v = {vmin:F3} км/час ");
+            Console.WriteLine($"Скорость автомобиля: v = {v:F3} км/час");
+            Console.WriteLine($"Скорость должна быть меньше: v = {vmax:F3} км/час");
+        }
+    }
+    static void Main()
+    {
+        Console.WriteLine();
+        Console.WriteLine("Контрольная работа по ТиПИС билет №, выполнил Шамсияров Ленар");
+        Console.WriteLine("-----------------------------------------------------");
+        Distance distance = new Distance();
+
+        Console.Write("Введите расстояние между пунктами А и В: s = ");
+        distance.s = Convert.ToDouble(Console.ReadLine());
+
+        distance.Calculation(1, 2, 4);
+    }
+}
+///////////////////////////////////////////////////////////////////
+задание 15
+using System;
+
+class Program
+{
+    class Numbers
+    {
+        public int n;
+        public int Calculation(int p, int k)
+        {
+            Random random = new Random();
+            int sum = 0;
+            for (int i = 0; i < n; i++)
+            {
+                int a = random.Next(0, n + 1);
+                int b = random.Next(0, n + 1);
+
+                if (a > p && a < k && b > p && b < k)
+                {
+                    int product = a * b;
+                    sum += product;
+
+                    Console.WriteLine($"{a} * {b} = {product}");
+                }
+            }
+            return sum;
+        }
+    }
+    static void Main()
+    {
+        Console.WriteLine();
+        Console.WriteLine("Контрольная работа по ТиПИС билет №, выполнил Шамсияров Ленар");
+        Console.WriteLine("-----------------------------------------------------");
+        Numbers numbers = new Numbers();
+
+        Console.Write("Введите n: ");
+        numbers.n = Convert.ToInt32(Console.ReadLine());
+
+        Console.Write("Введите p: ");
+        int p = Convert.ToInt32(Console.ReadLine());
+
+        Console.Write("Введите k: ");
+        int k = Convert.ToInt32(Console.ReadLine());
+
+        int result = numbers.Calculation(p, k);
+
+        Console.WriteLine($"Сумма произведений: {result}");
+    }
+}
+///////////////////////////////////////////////////////////////////
+задание 16
+using System;
+
+class Program
+{
+    class bottle
+    {
+        public double n;
+        public void Calculation(double m)
+        {
+            double bottle = (n + m) / 2;
+            Console.WriteLine($"Стоимость бутылки состовляет: {bottle} руб.");
+
+            double probka = (n - m) / 2;
+            Console.WriteLine($"Стоимость пробки состовляет: {probka} руб.");
+        }
+    }
+    static void Main()
+    {
+        Console.WriteLine();
+        Console.WriteLine("Контрольная работа по ТиПИС билет №, выполнил Шамсияров Ленар");
+        Console.WriteLine("-----------------------------------------------------");
+        bottle bottle1 = new bottle();
+
+        Console.Write("Введите стоимость бутылки с пробкой: ");
+        bottle1.n = Convert.ToDouble(Console.ReadLine());
+
+        bottle1.Calculation(56);
+    }
+}
+///////////////////////////////////////////////////////////////////
+задание 17
+using System;
+
+class Program
+{
+    class rectangle
+    {
+        public void Calculation(double a, double b)
+        {
+            double r = Math.Min(a, b) / 2;
+            double s = Math.PI * r * r;
+
+            Console.WriteLine($"Площадь наибольшего круга: s = {s:F3}");
+        }
+    }
+    static void Main()
+    {
+        Console.WriteLine();
+        Console.WriteLine("Контрольная работа по ТиПИС билет №, выполнил Шамсияров Ленар");
+        Console.WriteLine("-----------------------------------------------------");
+        rectangle rectangle1 = new rectangle();
+
+        rectangle1.Calculation(3, 6);
+    }
+}
+///////////////////////////////////////////////////////////////////
+задание 18
+using System;
+
+class Program
+{
+    class rectangle
+    {
+        public void Calculation(double a, double b)
+        {
+            double r = Math.Min(a, b) / 2;
+            double s = Math.PI * r * r;
+
+            Console.WriteLine($"Площадь наибольшего круга: s = {s:F3}");
+        }
+    }
+    static void Main()
+    {
+        Console.WriteLine();
+        Console.WriteLine("Контрольная работа по ТиПИС билет №, выполнил Шамсияров Ленар");
+        Console.WriteLine("-----------------------------------------------------");
+        rectangle rectangle1 = new rectangle();
+
+        rectangle1.Calculation(3, 6);
+        Console.WriteLine("-----------------------------------------------------");
+    }
+}
+///////////////////////////////////////////////////////////////////
+задание 19
